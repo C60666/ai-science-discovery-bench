@@ -1,0 +1,7 @@
+dimension,paired_n,deepseek_within_1_pct,gpt_within_1_pct,deepseek_mae,gpt_mae
+Novelty,53,66.04,52.83,0.825,1.449
+Feasibility,31,61.29,90.32,0.81,0.665
+Value,36,91.67,91.67,0.542,0.428
+Risk,50,92.0,78.0,0.46,0.7
+Total,10,90.0,100.0,0.49,0.33
+

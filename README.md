@@ -2,13 +2,32 @@
 
 **Evaluating scientific question discovery in AI research systems.**
 
-[Paper](#paper) · [Dataset](#dataset) · [Evaluation](#evaluation-framework) · [Leaderboard](#leaderboard) · [Getting Started](#evaluation-instructions) · [System Sources](#system-sources) · [License](#license-and-notices)
+[Project page](https://c60666.github.io/ai-science-discovery-bench/) · [Paper](#paper) · [Dataset](#dataset) · [Evaluation](#evaluation-framework) · [Leaderboard](#leaderboard) · [Getting Started](#evaluation-instructions) · [System Sources](#system-sources) · [License](#license-and-notices)
 
 Large language models are enabling research agents to analyze literature, develop ideas, and plan experiments. Understanding an existing study and discovering a valuable new research question are different capabilities. Question discovery requires substantive novelty, scientific importance, and a credible route to an answer.
 
 **AI Science Discovery Bench** provides a cross-disciplinary corpus of **1,000 papers** spanning **computer science, mathematics, physics, and chemistry**, with **96 covered research directions**. It evaluates research questions through **four dimensions and 16 criteria**: novelty, feasibility, scientific value, and research risk. The reference comparison covers **20 AI research systems**, with their papers, affiliations, and official repositories listed below.
 
 This release provides a versioned paper index, a runnable model-based evaluator, the full scoring rubric, and an aggregate reference leaderboard. It helps researchers compare question-discovery methods using a consistent evaluation protocol.
+
+## Matched experiment
+
+The updated comparison evaluates **8,000 proposals** from 20 frameworks and four generation models on the same 100 source papers, with 25 papers in each discipline. The project page includes a filterable leaderboard, discipline heatmaps, paper-bootstrap confidence intervals, and a fixed-framework comparison using IRIS.
+
+| Generation model | Mean overall score |
+| --- | ---: |
+| GPT-6.2 Sol | 6.936 |
+| Claude Sonnet 5.5 | 6.268 |
+| DeepSeek V4.1 Flash | 6.245 |
+| Qwen3.6-27B (historical proposals) | 5.635 |
+
+The matched experiment weights novelty, feasibility, scientific value, and reversed research risk at 30%, 30%, 30%, and 10%. The original evaluation protocol and Qwen leaderboard are documented below.
+
+### Peer-review alignment
+
+On a separate set of 100 OpenReview papers, we mapped 258 reviewer comments to rubric scores and compared those model-derived references with direct question scores. The alignment report gives agreement within one point and mean absolute error by dimension, using common pairs for both evaluators.
+
+[Framework means and intervals](docs/site-assets/framework-means.csv) · [Peer-review alignment statistics](docs/site-assets/review-alignment.csv)
 
 ## Paper
 

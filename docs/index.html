@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Science Discovery Bench evaluates scientific question generation across four disciplines, 20 research frameworks and four generation models.">
+  <title>AI Science Discovery Bench</title>
+  <link rel="stylesheet" href="site-assets/style.css">
+  <script defer src="site-assets/data.js"></script>
+  <script defer src="site-assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <nav class="shell nav" aria-label="Main navigation">
+    <a class="brand" href="#main">ASD Bench</a>
+    <div class="nav-links"><a href="#benchmark">Benchmark</a><a href="#peer-review">Peer review</a><a href="#results">Results</a><a href="#resources">Resources</a></div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="shell hero-layout">
+      <div>
+        <p class="kicker">Benchmark for AI scientific discovery</p>
+        <h1 id="title">AI Science<br>Discovery Bench</h1>
+        <p class="lede">How well can AI research systems turn a source paper into a new, testable scientific question?</p>
+        <div class="actions">
+          <a class="primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="https://github.com/C60666/ai-science-discovery-bench">Code &amp; data <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="hero-results" aria-labelledby="overview-label">
+        <div class="mini-heading"><h2 id="overview-label">Generator comparison</h2><span>Mean / 10</span></div>
+        <div id="model-overview"></div>
+        <p>2,000 matched proposals per generator · GPT-6.2 Sol evaluation.</p>
+      </aside>
+    </div>
+    <dl class="shell facts">
+      <div><dt>Corpus</dt><dd>1,000 <span>papers</span></dd></div>
+      <div><dt>Disciplines</dt><dd>4 <span>fields</span></dd></div>
+      <div><dt>Main experiment</dt><dd>20 <span>frameworks</span></dd></div>
+      <div><dt>Rubric</dt><dd>16 <span>criteria</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="shell section" id="benchmark" aria-labelledby="benchmark-title">
+    <header class="section-head">
+      <p class="kicker">Task and corpus</p>
+      <h2 id="benchmark-title">From papers to research questions</h2>
+      <p>Given a structured summary, each framework proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. The shared schema lets us compare the final proposals across systems.</p>
+    </header>
+    <figure class="figure workflow">
+      <a href="site-assets/workflow.webp" aria-label="Open the benchmark workflow at full size"><img src="site-assets/workflow.webp" alt="Workflow covering the shared task, 20 generation frameworks, proposal scoring, the rubric, and separate evaluator validation." width="1750" loading="lazy"></a>
+      <figcaption>The workflow shows the 2,000 proposals for one generator. The four-generator comparison covers 8,000 scored proposals on the same task subset.</figcaption>
+    </figure>
+    <div class="split dataset">
+      <div>
+        <h3>Corpus and experiment coverage</h3>
+        <p>The public index covers 96 research directions. The main experiment draws 25 source papers per discipline, for a total of 100 shared across the 20 frameworks and four generator cohorts.</p>
+        <table class="plain">
+          <thead><tr><th scope="col">Discipline</th><th scope="col">Corpus</th><th scope="col">Evaluated</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Computer science</th><td>250</td><td>25</td></tr>
+            <tr><th scope="row">Mathematics</th><td>250</td><td>25</td></tr>
+            <tr><th scope="row">Physics</th><td>250</td><td>25</td></tr>
+            <tr><th scope="row">Chemistry</th><td>250</td><td>25</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <a href="site-assets/corpus-wordcloud.webp" aria-label="Open the corpus word cloud at full size"><img src="site-assets/corpus-wordcloud.webp" width="1750" alt="English terms recurring across the titles and abstracts of the 1,000-paper corpus." loading="lazy"></a>
+        <figcaption>Recurring English terms across the titles and abstracts of the 1,000-paper corpus. Size encodes paper frequency.</figcaption>
+      </figure>
+    </div>
+    <h3>The evaluation rubric</h3>
+    <div class="rubric-grid">
+      <article><span class="weight">30%</span><h4>Novelty</h4><p>Knowledge gain, departure from routine extension, new relationships or mechanisms, and originality of perspective.</p></article>
+      <article><span class="weight">30%</span><h4>Feasibility</h4><p>Question definition, fit between method and question, falsification, and the required resources.</p></article>
+      <article><span class="weight">30%</span><h4>Scientific value</h4><p>Importance of the uncertainty, value of the answer, transferability, and value of negative results.</p></article>
+      <article><span class="weight">10%</span><h4>Research risk</h4><p>Assumption, dependency and interpretation risks, and the ability to manage failure. Lower risk is better.</p></article>
+    </div>
+    <p class="note">Each dimension averages four criteria on a 0–10 scale. The overall score uses 10 − risk for the final component. The updated experiment uses the same proposal-scoring rubric across all four generator cohorts.</p>
+  </section>
+
+  <section class="band" id="peer-review" aria-labelledby="review-title">
+    <div class="shell section">
+      <header class="section-head">
+        <p class="kicker">Evaluator validation</p>
+        <h2 id="review-title">What do peer reviews support?</h2>
+        <p>On a separate OpenReview sample, we compare direct rubric scores for each paper’s central research question with rubric scores mapped from reviewer comments.</p>
+      </header>
+      <div class="split review-layout">
+        <div class="review-copy">
+          <p class="review-count"><strong>258</strong> retained reviews</p>
+          <p>100 papers across ICLR 2026 (52), ICML 2026 (36), and NeurIPS 2026 (12). The mapping produced 1,553 of 1,600 criterion scores and 79 complete totals in the DeepSeek reference run.</p>
+          <ol class="steps">
+            <li>Identify the paper’s central question.</li>
+            <li>Map relevant passages to the 16 rubric criteria. Leave unsupported items missing.</li>
+            <li>Compare direct and review-mapped scores on common papers for each dimension.</li>
+          </ol>
+          <p class="note">Reference scores are model interpretations of reviewer text. A separate blinded expert A/B preference pilot is planned.</p>
+        </div>
+        <figure class="figure">
+          <h3>Agreement within one point</h3>
+          <div class="legend"><span class="deepseek">DeepSeek V4.1 Flash</span><span class="gpt">GPT-6.2 Sol</span></div>
+          <div id="review-chart" class="review-chart"></div>
+          <figcaption>Percent within ±1 point on the native 0–10 scale. Each row shows its common-pair sample size. The overall comparison uses 10 pairs.</figcaption>
+          <a class="data-link" href="site-assets/review-alignment.csv" download>Download alignment statistics</a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section" id="results" aria-labelledby="results-title">
+    <header class="section-head">
+      <p class="kicker">Matched benchmark results</p>
+      <h2 id="results-title">Compare frameworks and generators</h2>
+      <p>Explore 20 frameworks on the same source papers. GPT-6.2 Sol supplied the benchmark evaluations. The Qwen cohort uses archived proposals that were rescored with the updated rubric.</p>
+    </header>
+    <div class="controls">
+      <label for="model-select">Generation model</label>
+      <select id="model-select"><option value="GPT">GPT-6.2 Sol</option><option value="Sonnet">Claude Sonnet 5.5</option><option value="DeepSeek">DeepSeek V4.1 Flash</option><option value="Qwen">Qwen3.6-27B (historical)</option></select>
+      <label for="metric-select">Rank by</label>
+      <select id="metric-select"><option value="0">Overall</option><option value="1">Novelty</option><option value="2">Feasibility</option><option value="3">Scientific value</option><option value="4">Research risk (lower is better)</option></select>
+    </div>
+    <div class="split results-layout">
+      <figure class="figure">
+        <h3>Framework scores</h3>
+        <div id="ranking-table" class="table-scroll" tabindex="0" role="region" aria-label="Framework ranking"></div>
+        <figcaption>Each framework mean uses 100 proposals. Score directions appear in the headings.</figcaption>
+      </figure>
+      <figure class="figure domain-figure">
+        <h3>Overall score by discipline</h3>
+        <div id="domain-heatmap" class="table-scroll" tabindex="0" role="region" aria-label="Discipline heatmap"></div>
+        <figcaption>Each cell averages 25 proposals. Color intensity uses the same 0–10 scale across generators.</figcaption>
+      </figure>
+    </div>
+    <div class="split results-layout comparison">
+      <figure class="figure">
+        <h3>Framework means with uncertainty</h3>
+        <div id="interval-chart"></div>
+        <figcaption>Overall means and 95% bootstrap intervals, resampling source papers within each discipline. The plot displays up to eight frameworks in the selected ranking order.</figcaption>
+      </figure>
+      <figure class="figure">
+        <h3>IRIS across four generators</h3>
+        <div id="iris-table" class="table-scroll" tabindex="0" role="region" aria-label="IRIS generator comparison"></div>
+        <figcaption>IRIS ranks first by mean overall score in the GPT-6.2 Sol generation cohort. The table holds the framework fixed.</figcaption>
+      </figure>
+    </div>
+    <a class="data-link" href="site-assets/framework-means.csv" download>Download full results · 4 generators × 20 frameworks × 16 criteria</a>
+    <details class="release-note">
+      <summary>Protocol changes since v0.1</summary>
+      <p>The legacy benchmark used 35% novelty, 35% feasibility, 20% value and 10% risk. The updated experiment uses 30%, 30%, 30% and 10%, with equal weights within each dimension. Its rankings describe this new scoring protocol and matched cohort.</p>
+      <p>The comparison uses 7,999 GPT-6.2 Sol API evaluations and one local review applying the same rubric. The 95% intervals use 10,000 paper bootstrap replicates stratified by discipline.</p>
+    </details>
+  </section>
+
+  <section class="band" id="resources" aria-labelledby="resources-title">
+    <div class="shell section resources">
+      <h2 id="resources-title">Resources</h2>
+      <ul>
+        <li><a href="https://github.com/C60666/ai-science-discovery-bench/blob/main/data/papers.jsonl">Versioned paper index ↗</a></li>
+        <li><a href="https://github.com/C60666/ai-science-discovery-bench#system-sources">Framework sources ↗</a></li>
+        <li><a href="site-assets/framework-means.csv" download>Framework results ↓</a></li>
+        <li><a href="site-assets/review-alignment.csv" download>Peer-review metrics ↓</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="shell footer"><span>AI Science Discovery Bench</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>
+
