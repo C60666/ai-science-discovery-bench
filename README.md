@@ -1,207 +1,47 @@
 # AI Science Discovery Bench
 
-**Evaluating scientific question discovery in AI research systems.**
+**A cross-disciplinary benchmark for generating new, testable research questions from source papers.**
 
-[Project page](https://c60666.github.io/ai-science-discovery-bench/) · [Paper](#paper) · [Dataset](#dataset) · [Evaluation](#evaluation-framework) · [Leaderboard](#leaderboard) · [Getting Started](#evaluation-instructions) · [System Sources](#system-sources) · [License](#license-and-notices)
+[Project page](https://c60666.github.io/ai-science-discovery-bench/) · [Results](#results) · [Method](#method) · [Peer-review alignment](#peer-review-alignment) · [System sources](#system-sources)
 
-Large language models are enabling research agents to analyze literature, develop ideas, and plan experiments. Understanding an existing study and discovering a valuable new research question are different capabilities. Question discovery requires substantive novelty, scientific importance, and a credible route to an answer.
+## What we did
 
-**AI Science Discovery Bench** evaluates scientific question discovery using **100 source papers** across **computer science, mathematics, physics, and chemistry**. It evaluates research questions through **four dimensions and 16 criteria**: novelty, feasibility, scientific value, and research risk. The comparison covers **20 AI research systems**, with their papers, affiliations, and official repositories listed below.
+We evaluated **20 research frameworks** across **five generation model cohorts** on the same **100 source papers**. The set includes 25 papers each from computer science, mathematics, physics, and chemistry. Each framework starts from a structured paper summary and submits one question with a hypothesis and a validation plan. GPT-6.2 Sol scores the final proposals without framework labels or generator metadata.
 
-This release provides a versioned paper index, a runnable model-based evaluator, the full scoring rubric, and an aggregate reference leaderboard. It helps researchers compare question-discovery methods using a consistent evaluation protocol.
+## Results
 
-## Matched experiment
+The table uses **1,999 paper–framework pairs** with scores available for all five generators. The Qwen cohort consists of archived proposals evaluated with the same rubric. Scores range from 0 to 10.
 
-The benchmark generated **10,000 proposals** from 20 frameworks and five generation models on the same 100 source papers, with 25 papers in each discipline. The results below use **1,999 paper–framework pairs** with scores available for all five generators. The project page includes a filterable leaderboard, discipline heatmaps, paper-bootstrap confidence intervals, and a fixed-framework comparison using IRIS.
+| Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-6.2 Sol | **6.936** | 6.573 | **7.572** | 7.190 | **4.633** |
+| Gemini 4 Neon | 6.649 | **7.030** | 6.436 | **7.295** | 5.710 |
+| Claude Sonnet 5.5 | 6.267 | 6.748 | 5.791 | 7.223 | 6.565 |
+| DeepSeek V4.1 Flash | 6.245 | 6.544 | 6.005 | 7.084 | 6.426 |
+| Qwen3.6-27B (historical proposals) | 5.635 | 5.844 | 5.360 | 6.535 | 6.851 |
 
-| Generation model | Mean overall score |
+GPT-6.2 Sol leads overall. Gemini has the highest novelty and scientific value scores. Within GPT-6.2 Sol, SciMON scores 7.014 for about $0.27 per 100 proposals. The website includes the 20-framework score matrix, 16-criterion radar chart, and cost–score plot.
+
+[Framework scores and intervals](docs/site-assets/framework-means.csv) · [GPT generation costs](docs/site-assets/gpt-framework-costs.csv)
+
+## Method
+
+The evaluator uses 16 criteria organized into four dimensions. Each dimension averages its four criteria.
+
+| Dimension | Overall weight |
 | --- | ---: |
-| GPT-6.2 Sol | 6.936 |
-| Gemini 4 Neon | 6.649 |
-| Claude Sonnet 5.5 | 6.267 |
-| DeepSeek V4.1 Flash | 6.245 |
-| Qwen3.6-27B (historical proposals) | 5.635 |
+| Novelty | 30% |
+| Feasibility | 30% |
+| Scientific value | 30% |
+| Research risk | 10% |
 
-The matched experiment weights novelty, feasibility, scientific value, and reversed research risk at 30%, 30%, 30%, and 10%.
+The total uses 10 − research risk for the final component. The [100-paper index](docs/site-assets/benchmark-papers.csv) lists the benchmark source set. The [evaluator CLI guide](docs/SCORER.md) documents input formats, endpoint configuration, and exporting scores.
 
-### Peer-review alignment
+## Peer-review alignment
 
-On a separate set of 100 OpenReview papers, GPT‑6.2 Sol mapped 258 reviewer comments to rubric scores. We compared its review-derived reference scores with its direct question scores. The alignment report gives agreement within one point and mean absolute error by dimension.
+On a separate set of 100 OpenReview papers, GPT-6.2 Sol mapped 258 reviewer comments to reference rubric scores. We compared these with direct scores from the same model. Agreement within one point was **51.9% for novelty** (54 papers) and **92.1% for scientific value** (38 papers). The reference scores reflect the model’s interpretation of reviewer comments.
 
-[Framework means and intervals](docs/site-assets/framework-means.csv) · [Peer-review alignment statistics](docs/site-assets/review-alignment.csv)
-
-## Paper
-
-**Benchmark for AI Scientific Discovery Process**
-
-*arXiv link coming soon.*
-
-## Dataset
-
-| Domain | Papers |
-| --- | ---: |
-| Computer science | 25 |
-| Mathematics | 25 |
-| Physics | 25 |
-| Chemistry | 25 |
-| **Total** | **100** |
-
-The [100-paper experiment index](docs/site-assets/benchmark-papers.csv) lists the title, discipline, pinned arXiv version and source links for each paper.
-
-![English research keywords across the 100 benchmark papers](docs/site-assets/benchmark-wordcloud-100.webp)
-
-Word size follows the number of benchmark papers containing each term in the title or abstract.
-
-## Evaluation Framework
-
-The task starts from a source paper's scientific information. A research system proposes a new question and its validation plan; an independent reviewer evaluates only the final scientific content. Internal self-ratings and system identity are excluded from the review request.
-
-```text
-Source paper -> Scientific input -> Research question and validation plan
-            -> Review against 16 criteria -> Four dimensions and overall score
-```
-
-| Dimension | Overall weight | What it evaluates |
-| --- | ---: | --- |
-| Novelty | 35% | Knowledge gain, non-routine extension, new relationships or mechanisms, and originality of perspective |
-| Feasibility | 35% | Problem definition, method fit, verification and falsification, and resource requirements |
-| Scientific value | 20% | Importance of the uncertainty, knowledge contribution, transferability, and the value of negative or partial answers |
-| Research risk | 10% | Assumptions and logic, technical dependencies, interpretation and generalization, and controllability of failure |
-
-All scores range from 0 to 10. Higher novelty, feasibility, and value are better; **lower research risk is better**.
-
-```text
-Novelty     = 0.35 N1 + 0.25 N2 + 0.25 N3 + 0.15 N4
-Feasibility = 0.20 F1 + 0.35 F2 + 0.30 F3 + 0.15 F4
-Value       = 0.35 V1 + 0.30 V2 + 0.20 V3 + 0.15 V4
-Risk        = 0.35 R1 + 0.25 R2 + 0.25 R3 + 0.15 R4
-Total       = 0.35 Novelty + 0.35 Feasibility + 0.20 Value + 0.10 (10 - Risk)
-```
-
-Compute the total from **unrounded** dimension scores, then round each dimension and the total to one decimal place using ROUND_HALF_UP. Leaderboard columns are separate arithmetic means of individual scores; do not reconstruct a total from rounded dimension means.
-
-A criterion that cannot be judged is `null`, as are its dimension and the total. Other dimensions remain valid. Missing criteria must not be replaced with zero or redistributed weights. The scorer recalculates aggregates from the 16 criteria instead of trusting model arithmetic.
-
-[Research task](prompts/research_task.txt) · [Review prompt](prompts/review_prompt.txt)
-
-The reviewer evaluates the submitted scientific content without external literature search; it does not establish global novelty or scientific correctness.
-
-## Leaderboard
-
-The leaderboard reports scores averaged over three evaluation runs with **Qwen3.6-27B**. Each proposal is scored three times; its scores are averaged before aggregation by system. Rankings use unrounded overall scores.
-
-| Rank | System | Overall score ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
-| ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | AI Scientist · Sakana | 7.384 | 7.235 | 7.991 | 7.248 | 3.919 |
-| 2 | ResearchAgent | 7.321 | 7.452 | 7.644 | 7.560 | 4.663 |
-| 3 | IdeaScientist | 7.264 | 7.481 | 7.541 | 7.480 | 4.838 |
-| 4 | SciAgents | 7.209 | 7.555 | 7.409 | 7.456 | 5.116 |
-| 5 | SciMON | 7.158 | 7.576 | 7.248 | 7.452 | 5.163 |
-| 6 | InfAL | 7.145 | 7.805 | 7.001 | 7.516 | 5.390 |
-| 7 | IRIS | 7.129 | 7.191 | 7.563 | 7.233 | 4.800 |
-| 8 | IDEAgent | 7.129 | 7.804 | 6.947 | 7.603 | 5.508 |
-| 9 | AI-Researcher · Stanford | 7.126 | 7.619 | 7.042 | 7.518 | 5.076 |
-| 10 | EvoScientist | 7.118 | 7.178 | 7.534 | 7.294 | 4.801 |
-| 11 | CoI-Agent | 7.108 | 7.500 | 7.194 | 7.473 | 5.200 |
-| 12 | DeepScientist | 7.099 | 7.083 | 7.581 | 7.058 | 4.395 |
-| 13 | CycleResearcher | 7.090 | 7.076 | 7.576 | 7.270 | 4.828 |
-| 14 | MOOSE | 7.075 | 7.449 | 7.214 | 7.242 | 5.045 |
-| 15 | AutoResearchClaw | 7.044 | 7.104 | 7.446 | 7.128 | 4.683 |
-| 16 | DiscoveryRSI | 6.984 | 6.763 | 7.643 | 6.915 | 4.366 |
-| 17 | Dr-Claw | 6.916 | 7.088 | 7.225 | 7.027 | 4.952 |
-| 18 | NOVA | 6.906 | 7.781 | 6.472 | 7.556 | 5.905 |
-| 19 | AI-Researcher · HKUDS | 6.733 | 7.121 | 6.717 | 7.130 | 5.316 |
-| 20 | SciPIP | 6.653 | 7.358 | 6.394 | 7.184 | 5.895 |
-
-![Qwen three-run score comparison of 20 AI research systems](assets/system-comparison.png)
-
-The bars show three-run dimension scores: teal for novelty, blue for feasibility, gold for scientific value, and purple for `10 - Risk`. The red line and numeric labels show the overall score. Risk is displayed as `10 - Risk`, so higher plotted values are better. The horizontal axis starts at 3.5 to reveal mean differences; bar-length ratios should not be interpreted as capability ratios.
-
-These results concern research-question generation. A system's full training procedure, experimentation pipeline, retrieval resources, or iteration budget may differ from the evaluated adaptation.
-
-## Evaluation Instructions
-
-### 1. Install Python
-
-Use **Python 3.10 or later**. The scorer uses only the Python standard library: **no pip packages, local model weights, or GPU are required**. Download the repository and open a terminal in its root directory:
-
-```bash
-cd ai-science-discovery-bench
-python --version
-```
-
-On Windows, use `py -3` instead of `python` if needed. A virtual environment is optional. Check that the scoring command is available:
-
-```bash
-python -m asdbench.score --help
-```
-
-### 2. Check the input format without calling a model
-
-```bash
-python -m asdbench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
-```
-
-The example is fictional. This command validates its format and writes a preparation record; it does not contact a model or produce scores.
-
-### 3. Prepare your research questions
-
-Create a UTF-8 file named `my_submissions.jsonl`, with one JSON object per line:
-
-```json
-{"id":"example-001","system":"YourSystem","paper_id":"synthetic/example001","material":{"proposal":"This fictional example is a format demonstration. Replace it with a research question, its hypothesis, its difference from prior work, and a falsifiable validation plan."}}
-```
-
-For an actual evaluation, replace `paper_id` with an ID from [`data/papers.jsonl`](data/papers.jsonl) and provide your own scientific content. Submit one final question per system and paper. Do not include internal ratings or previous reviews in `material`.
-
-The scorer accepts a `proposal` field, the `Title` / `Motivation` / `Experiment` fields, or the `claim` / `plan` / `alternatives` / `evidence` fields. Only scientific content is sent to the reviewer; system identity and submission IDs are excluded.
-
-### 4. Configure your model service
-
-Use a service that supports an OpenAI-compatible Chat Completions endpoint. Replace the placeholders with your own API root, key, and model name. The API root should include the required prefix, such as `/v1`, but not `/chat/completions`.
-
-**PowerShell:**
-
-```powershell
-$env:ASD_BASE_URL = "https://your-model-service.example/v1"
-$env:ASD_API_KEY = "YOUR_API_KEY"
-$env:ASD_MODEL = "YOUR_MODEL_NAME"
-```
-
-**macOS / Linux:**
-
-```bash
-export ASD_BASE_URL="https://your-model-service.example/v1"
-export ASD_API_KEY="YOUR_API_KEY"
-export ASD_MODEL="YOUR_MODEL_NAME"
-```
-
-`.env.example` documents these variables; the program does not automatically load `.env` files. An unauthenticated local service may use an empty API key. Never commit credentials.
-
-### 5. Run the scorer
-
-```bash
-python -m asdbench.score --input my_submissions.jsonl --output runs/my_scores.jsonl --workers 2
-```
-
-The command writes the 16 criteria, four dimensions, overall score, status, model name, and provenance hashes to JSONL. It makes real calls to the configured service and may consume your API quota. Rerun the same command to resume completed work; use a new output file after changing the model, prompt, scientific content, or request settings.
-
-If your provider does not support JSON Schema or the thinking flag:
-
-```bash
-python -m asdbench.score --input my_submissions.jsonl --output runs/compatible_scores.jsonl --response-format json_object --omit-thinking-flag
-```
-
-### 6. Inspect or export the results
-
-Convert your local results to a CSV readable in Excel:
-
-```bash
-python scripts/export_scores.py --input runs/my_scores.jsonl --output runs/my_scores.csv
-python -m asdbench.score --help
-```
-
-Missing scores remain blank in CSV; failed or prepared records are not converted to zero. Runtime outputs are ignored by Git. See [`docs/SCORER.md`](docs/SCORER.md) for detailed options and troubleshooting.
+[Peer-review alignment data](docs/site-assets/review-alignment.csv)
 
 ## System sources
 

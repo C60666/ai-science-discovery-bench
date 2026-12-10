@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI Science Discovery Bench evaluates scientific question generation across four disciplines, 20 research frameworks and five generation models.">
   <title>AI Science Discovery Bench</title>
-  <link rel="stylesheet" href="site-assets/style.css?v=8">
-  <script defer src="site-assets/data.js?v=8"></script>
-  <script defer src="site-assets/app.js?v=8"></script>
-  <script defer src="site-assets/charts.js?v=8"></script>
+  <link rel="stylesheet" href="site-assets/style.css?v=9">
+  <script defer src="site-assets/data.js?v=9"></script>
+  <script defer src="site-assets/app.js?v=9"></script>
+  <script defer src="site-assets/charts.js?v=9"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <nav class="shell nav" aria-label="Main navigation">
     <a class="brand" href="#main">ASD Bench</a>
-    <div class="nav-links"><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#efficiency">Efficiency</a><a href="#peer-review">Peer review</a><a href="#resources">Resources</a></div>
+    <div class="nav-links"><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#benchmark">Method</a><a href="#peer-review">Peer review</a><a href="#efficiency">Cost</a><a href="#resources">Resources</a></div>
   </nav>
 </header>
 <main id="main">
@@ -24,30 +24,89 @@
       <div>
         <p class="kicker">Benchmark for AI scientific discovery</p>
         <h1 id="title">AI Science<br>Discovery Bench</h1>
-        <p class="lede">How well can AI research systems turn a source paper into a new, testable scientific question?</p>
+        <p class="lede">A matched evaluation of how 20 AI research frameworks turn papers from four disciplines into testable scientific questions.</p>
         <div class="actions">
           <a class="primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
           <a class="secondary" href="https://github.com/C60666/ai-science-discovery-bench">Code &amp; data <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <aside class="hero-results" aria-labelledby="overview-label">
-        <div class="mini-heading"><h2 id="overview-label">Generator comparison</h2><span>Mean / 10</span></div>
-        <div id="model-overview"></div>
-        <p>Blind evaluation by GPT-6.2 Sol.</p>
+        <h2 id="overview-label">Key findings</h2>
+        <ul class="findings">
+          <li><strong>GPT-6.2 Sol leads overall.</strong> It scores 6.936/10, with the highest feasibility and lowest research risk.</li>
+          <li><strong>Gemini 4 Neon leads in novelty.</strong> It also leads in scientific value and ranks second overall at 6.649/10.</li>
+          <li><strong>Framework choice changes cost.</strong> With GPT-6.2 Sol, SciMON scores 7.014 for about $0.27 per 100 proposals.</li>
+        </ul>
       </aside>
     </div>
     <dl class="shell facts">
       <div><dt>Source papers</dt><dd>100 <span>papers</span></dd></div>
-      <div><dt>Disciplines</dt><dd>4 <span>fields</span></dd></div>
-      <div><dt>Main experiment</dt><dd>20 <span>frameworks</span></dd></div>
+      <div><dt>Research workflows</dt><dd>20 <span>frameworks</span></dd></div>
+      <div><dt>Generation models</dt><dd>5 <span>cohorts</span></dd></div>
       <div><dt>Rubric</dt><dd>16 <span>criteria</span></dd></div>
     </dl>
   </section>
 
+  <section class="shell section abstract-section" id="abstract" aria-labelledby="abstract-title">
+    <header class="section-head"><h2 id="abstract-title">Abstract</h2></header>
+    <p>Research question discovery requires proposing a substantive extension of prior work and identifying a credible test. AI Science Discovery Bench evaluates this task on 100 source papers, with 25 each from computer science, mathematics, physics, and chemistry. We compare 20 research frameworks across five generation model cohorts using a shared proposal format. GPT-6.2 Sol scores anonymized final proposals on 16 criteria covering novelty, feasibility, scientific value, and research risk. Across 1,999 matched paper–framework pairs, GPT-6.2 Sol has the highest mean overall score (6.936/10), while Gemini 4 Neon ranks second (6.649) and leads in novelty (7.030) and scientific value (7.295). Recorded generation charges also vary across frameworks using the same model. On a separate OpenReview sample of 100 papers, we compare direct GPT-6.2 Sol scores with reference scores derived from 258 reviewer comments. Agreement within one point differs by dimension, from 51.9% for novelty to 92.1% for scientific value. The benchmark combines cross-disciplinary proposal evaluation with paired model comparisons and evidence on how its evaluator aligns with reviewer commentary.</p>
+  </section>
+
+  <section class="shell section" id="results" aria-labelledby="results-title">
+    <header class="section-head">
+      <h2 id="results-title">Benchmark results</h2>
+      <p>Five generators are compared on <span id="matched-count">1,999</span> paper–framework pairs with scores available for all five. GPT-6.2 Sol evaluated all cohorts, including the archived Qwen proposals.</p>
+    </header>
+    <div class="score-overview">
+      <figure class="figure">
+        <h3>Mean scores across generators</h3>
+        <div id="generator-table" class="table-scroll" tabindex="0" role="region" aria-label="Generation model comparison"></div>
+        <figcaption>Scores range from 0 to 10. Highlighting marks the best score in each column.</figcaption>
+      </figure>
+      <figure class="figure radar">
+        <div class="chart-heading">
+          <h3>Score profiles across 16 criteria</h3>
+          <label for="radar-framework">Framework <select id="radar-framework"><option value="">All frameworks</option></select></label>
+        </div>
+        <div class="radar-layout">
+          <canvas id="radar-plot" class="plot radar-plot" role="img" aria-label="Radar chart of the 16 scoring criteria"></canvas>
+          <div class="radar-controls">
+            <h4>Generators</h4>
+            <div id="radar-models" class="radar-models" role="group" aria-label="Models shown in score profiles"></div>
+            <h4>Criterion groups</h4>
+            <ul id="radar-groups" class="radar-groups"></ul>
+          </div>
+        </div>
+        <figcaption>Each axis runs from 0 to 10. The four R axes use 10 − risk, so farther from the center indicates lower risk.</figcaption>
+
+      </figure>
+    </div>
+    <figure class="figure comparison matrix">
+      <div class="chart-heading">
+        <h3>Framework × generator scores</h3>
+        <label for="comparison-metric">Score <select id="comparison-metric"><option value="0">Overall</option><option value="1">Novelty</option><option value="2">Feasibility</option><option value="3">Scientific value</option><option value="4">Research risk</option></select></label>
+      </div>
+      <div id="framework-matrix" class="table-scroll" tabindex="0" role="region" aria-label="Scores across all frameworks and models"></div>
+      <figcaption>Each row holds the framework fixed. Bold marks the best generator in that row. Darker cells indicate better performance for the selected score.</figcaption>
+    </figure>
+    <div class="split comparison result-secondary">
+      <figure class="figure">
+        <h3>Mean score by discipline</h3>
+        <div id="discipline-table" class="table-scroll" tabindex="0" role="region" aria-label="Mean scores by discipline"></div>
+        <figcaption>Each discipline contributes 25 source papers.</figcaption>
+      </figure>
+      <figure class="figure">
+        <h3>Gemini’s paired score differences</h3>
+        <div id="gemini-gap-table" class="table-scroll" tabindex="0" role="region" aria-label="Gemini score differences and confidence intervals"></div>
+        <figcaption>Scores are Gemini minus the listed model. The 95% intervals resample source papers within each discipline.</figcaption>
+      </figure>
+    </div>
+    <a class="data-link" href="site-assets/framework-means.csv" download>Download full results · 5 generators × 20 frameworks × 16 criteria</a>
+  </section>
+
   <section class="shell section" id="benchmark" aria-labelledby="benchmark-title">
     <header class="section-head">
-      <p class="kicker">Task and corpus</p>
-      <h2 id="benchmark-title">From papers to research questions</h2>
+      <h2 id="benchmark-title">How the benchmark works</h2>
       <p>Given a structured summary, each framework proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. The shared schema lets us compare the final proposals across systems.</p>
     </header>
     <figure class="figure workflow">
@@ -55,7 +114,7 @@
     </figure>
     <div class="split dataset">
       <div>
-        <h3>Corpus and experiment coverage</h3>
+        <h3>The 100-paper sample</h3>
         <p>All 20 frameworks and five generator cohorts use the same 100 source papers, with 25 papers in each discipline.</p>
         <table class="plain">
           <thead><tr><th scope="col">Discipline</th><th scope="col">Papers</th></tr></thead>
@@ -85,8 +144,7 @@
   <section class="band" id="peer-review" aria-labelledby="review-title">
     <div class="shell section">
       <header class="section-head">
-        <p class="kicker">Evaluator validation</p>
-        <h2 id="review-title">What do peer reviews support?</h2>
+        <h2 id="review-title">Alignment with peer reviews</h2>
         <p>On a separate OpenReview sample, we compare GPT-6.2 Sol’s direct rubric scores for each paper’s central research question with its rubric scores derived from reviewer comments.</p>
       </header>
       <div class="split review-layout">
@@ -110,92 +168,9 @@
     </div>
   </section>
 
-  <section class="shell section" id="results" aria-labelledby="results-title">
-    <header class="section-head">
-      <p class="kicker">Matched benchmark results</p>
-      <h2 id="results-title">Compare frameworks and generators</h2>
-      <p>Five generators are compared on <span id="matched-count">1,999</span> paper–framework pairs with scores available for all five. GPT-6.2 Sol evaluated all cohorts, including the archived Qwen proposals.</p>
-    </header>
-    <div class="score-overview">
-      <figure class="figure">
-        <h3>Mean scores across generators</h3>
-        <div id="generator-table" class="table-scroll" tabindex="0" role="region" aria-label="Generation model comparison"></div>
-        <figcaption>Scores range from 0 to 10. Highlighting marks the best score in each column.</figcaption>
-      </figure>
-      <figure class="figure radar">
-        <div class="chart-heading">
-          <h3>Score profiles across 16 criteria</h3>
-          <label for="radar-framework">Framework <select id="radar-framework"><option value="">All frameworks</option></select></label>
-        </div>
-        <div class="radar-layout">
-          <canvas id="radar-plot" class="plot radar-plot" role="img" aria-label="Radar chart of the 16 scoring criteria"></canvas>
-          <div class="radar-controls">
-            <h4>Generators</h4>
-            <div id="radar-models" class="radar-models" role="group" aria-label="Models shown in score profiles"></div>
-            <h4>Criterion groups</h4>
-            <ul id="radar-groups" class="radar-groups"></ul>
-          </div>
-        </div>
-        <figcaption>Each axis runs from 0 to 10. The four R axes use 10 − risk, so farther from the center indicates lower risk. The table shows the original rubric scores.</figcaption>
-        <details class="result-details">
-          <summary>Criterion names and scores</summary>
-          <div id="radar-table" class="table-scroll" tabindex="0" role="region" aria-label="Criterion names and score values"></div>
-        </details>
-      </figure>
-    </div>
-    <figure class="figure comparison matrix">
-      <div class="chart-heading">
-        <h3>Framework × generator scores</h3>
-        <label for="comparison-metric">Score <select id="comparison-metric"><option value="0">Overall</option><option value="1">Novelty</option><option value="2">Feasibility</option><option value="3">Scientific value</option><option value="4">Research risk</option></select></label>
-      </div>
-      <div id="framework-matrix" class="table-scroll" tabindex="0" role="region" aria-label="Scores across all frameworks and models"></div>
-      <figcaption>Each row holds the framework fixed. Bold marks the best generator in that row. Darker cells indicate better performance for the selected score.</figcaption>
-    </figure>
-    <details class="result-details">
-      <summary>Single-model rankings, disciplines and intervals</summary>
-      <div class="controls">
-      <label for="model-select">Generation model</label>
-      <select id="model-select"><option value="GPT">GPT-6.2 Sol</option><option value="Gemini">Gemini 4 Neon</option><option value="Sonnet">Claude Sonnet 5.5</option><option value="DeepSeek">DeepSeek V4.1 Flash</option><option value="Qwen">Qwen3.6-27B (historical)</option></select>
-      <label for="metric-select">Rank by</label>
-      <select id="metric-select"><option value="0">Overall</option><option value="1">Novelty</option><option value="2">Feasibility</option><option value="3">Scientific value</option><option value="4">Research risk (lower is better)</option></select>
-      </div>
-      <div class="split results-layout">
-      <figure class="figure">
-        <h3>Framework scores</h3>
-        <div id="ranking-table" class="table-scroll" tabindex="0" role="region" aria-label="Framework ranking"></div>
-        <figcaption>Each framework mean uses 99–100 matched proposals. Score directions appear in the headings.</figcaption>
-      </figure>
-      <figure class="figure domain-figure">
-        <h3>Overall score by discipline</h3>
-        <div id="domain-heatmap" class="table-scroll" tabindex="0" role="region" aria-label="Discipline heatmap"></div>
-        <figcaption>Each cell averages 24–25 matched proposals. Color intensity uses the same 0–10 scale across generators.</figcaption>
-      </figure>
-      </div>
-      <div class="split results-layout comparison">
-      <figure class="figure">
-        <h3>Framework means with uncertainty</h3>
-        <div id="interval-chart"></div>
-        <figcaption>Overall means and 95% bootstrap intervals, resampling source papers within each discipline. The plot displays up to eight frameworks in the selected ranking order.</figcaption>
-      </figure>
-      <figure class="figure">
-        <h3>IRIS across five generators</h3>
-        <div id="iris-table" class="table-scroll" tabindex="0" role="region" aria-label="IRIS generator comparison"></div>
-        <figcaption>IRIS ranks first by mean overall score in the GPT-6.2 Sol generation cohort. The table holds the framework fixed.</figcaption>
-      </figure>
-      </div>
-    </details>
-    <details class="result-details">
-      <summary>Gemini 4 Neon paired score differences</summary>
-      <div id="gemini-gap-table" class="table-scroll" tabindex="0" role="region" aria-label="Gemini differences and confidence intervals"></div>
-      <p class="note">Differences are Gemini minus the listed model. The 95% intervals resample source papers within each discipline.</p>
-    </details>
-    <a class="data-link" href="site-assets/framework-means.csv" download>Download full results · 5 generators × 20 frameworks × 16 criteria</a>
-  </section>
-
   <section class="band" id="efficiency" aria-labelledby="efficiency-title">
     <div class="shell section">
       <header class="section-head">
-        <p class="kicker">Generation efficiency</p>
         <h2 id="efficiency-title">Cost versus score with GPT‑6.2 Sol</h2>
         <p>Twenty frameworks use the same generation model and the same 100 source papers.</p>
       </header>
@@ -205,11 +180,8 @@
         </div>
         <canvas id="efficiency-plot" class="plot efficiency-plot" role="img" aria-label="Scatter plot of generation performance versus benchmark score"></canvas>
         <div id="efficiency-selection" class="data-selection" aria-live="polite"></div>
-        <details class="result-details">
-          <summary>All 20 framework scores and costs</summary>
-          <div id="efficiency-table" class="table-scroll" tabindex="0" role="region" aria-label="Generation performance and scores"></div>
-        </details>
-        <figcaption>Costs are generation API charges in USD per proposal on a log scale. The table also reports the total generation cost for each 100-paper run. The vertical axis shows the mean overall score under the shared evaluator.</figcaption>
+        <a class="data-link" href="site-assets/gpt-framework-costs.csv" download>Download scores and costs for all 20 frameworks</a>
+        <figcaption>Costs are generation API charges in USD per proposal on a log scale. The vertical axis shows the mean overall score under the shared evaluator.</figcaption>
       </figure>
     </div>
   </section>

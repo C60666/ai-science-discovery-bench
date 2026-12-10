@@ -123,9 +123,9 @@ function renderRadar() {
   ctx.fillStyle = chartMuted;
   ctx.textAlign = "left";
   for (const value of [2, 4, 6, 8, 10]) ctx.fillText(String(value), cx + 5, cy - radius * value / 10 + 7);
-  byId("radar-plot").setAttribute("aria-label", `16 criterion profiles for ${frame || "all frameworks"}. ${models.map(model => modelNames[model]).join(", ")}. See the accompanying score table for values.`);
-  makeTable("radar-table", ["Criterion", ...models.map(model => modelNames[model])],
-    criteria.map(({code, label}, i) => [`${code} · ${label}`, ...profiles.map(values => score(values[i]))]), 0);
+  const readableProfiles = models.map((model, index) =>
+    `${modelNames[model]}: ${criteria.map(({code, label}, i) => `${code} ${label} ${score(profiles[index][i])}`).join(", ")}.`);
+  byId("radar-plot").setAttribute("aria-label", `16 criterion profiles for ${frame || "all frameworks"}. ${readableProfiles.join(" ")}`);
 }
 
 function setupRadar() {
@@ -274,8 +274,6 @@ function setupEfficiency() {
   const selector = byId("efficiency-framework");
   for (const row of gptPoints) selector.add(new Option(`#${row.rank} · ${row.name}`, row.name));
   selector.addEventListener("change", () => selectScatter(gptPoints.find(row => row.name === selector.value)));
-  makeTable("efficiency-table", ["Rank", "Framework", "Cost per proposal", "Cost per 100", "Overall ↑"],
-    gptPoints.map(row => [row.rank, row.name, spend(row.perProposal), "$" + row.cost.toFixed(2), score(row.total)]), 1);
   selectScatter(gptPoints[0]);
 }
 
