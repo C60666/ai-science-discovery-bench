@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SciDiscoveryBench evaluates how 20 AI research frameworks and five foundation models generate scientific questions across four disciplines, and compares automated ratings with peer-review evidence.">
   <title>SciDiscoveryBench</title>
-  <link rel="stylesheet" href="site-assets/style.css?v=11">
+  <link rel="stylesheet" href="site-assets/style.css?v=12">
   <script defer src="site-assets/data.js?v=9"></script>
   <script defer src="site-assets/app.js?v=9"></script>
   <script defer src="site-assets/charts.js?v=9"></script>
@@ -124,9 +124,9 @@
           </tbody>
         </table>
       </div>
-      <figure class="figure">
-        <div class="word-cloud-image"><img src="site-assets/benchmark-wordcloud-100.webp" width="1200" alt="Recurring English terms from the titles and abstracts of the 100 benchmark papers." loading="lazy"></div>
-        <figcaption>Word size follows the number of benchmark papers containing each term in the title or abstract.</figcaption>
+      <figure class="figure" aria-labelledby="research-keywords-title">
+        <h3 id="research-keywords-title">Research Keywords</h3>
+        <div class="word-cloud-image"><img src="site-assets/benchmark-wordcloud-100.webp" width="1075" height="850" alt="Recurring terms from the benchmark papers, with more frequent terms shown larger." loading="lazy"></div>
       </figure>
     </div>
     <h3>The evaluation rubric</h3>
