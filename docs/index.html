@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI Science Discovery Bench evaluates scientific question generation across four disciplines, 20 research frameworks and five generation models.">
   <title>AI Science Discovery Bench</title>
-  <link rel="stylesheet" href="site-assets/style.css">
-  <script defer src="site-assets/data.js?v=6"></script>
-  <script defer src="site-assets/app.js?v=6"></script>
+  <link rel="stylesheet" href="site-assets/style.css?v=7">
+  <script defer src="site-assets/data.js?v=7"></script>
+  <script defer src="site-assets/app.js?v=7"></script>
+  <script defer src="site-assets/charts.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <nav class="shell nav" aria-label="Main navigation">
     <a class="brand" href="#main">ASD Bench</a>
-    <div class="nav-links"><a href="#benchmark">Benchmark</a><a href="#peer-review">Peer review</a><a href="#results">Results</a><a href="#resources">Resources</a></div>
+    <div class="nav-links"><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#efficiency">Efficiency</a><a href="#peer-review">Peer review</a><a href="#resources">Resources</a></div>
   </nav>
 </header>
 <main id="main">
@@ -51,7 +52,6 @@
     </header>
     <figure class="figure workflow">
       <a href="site-assets/workflow.webp" aria-label="Open the benchmark workflow at full size"><img src="site-assets/workflow.webp" alt="Workflow covering the shared task, 20 generation frameworks, proposal scoring, the rubric, and separate evaluator validation." width="1750" loading="lazy"></a>
-      <figcaption>The workflow shows the 2,000 proposals for one generator. The benchmark generated 10,000 proposals across five models.</figcaption>
     </figure>
     <div class="split dataset">
       <div>
@@ -116,18 +116,39 @@
       <h2 id="results-title">Compare frameworks and generators</h2>
       <p>Five generators are compared on <span id="matched-count">1,999</span> paper–framework pairs with scores available for all five. GPT-6.2 Sol evaluated all cohorts, including the archived Qwen proposals.</p>
     </header>
-    <figure class="figure comparison">
-      <h3>Mean scores across generators</h3>
-      <div id="generator-table" class="table-scroll" tabindex="0" role="region" aria-label="Generation model comparison"></div>
-      <figcaption>Scores range from 0 to 10. Highlighting marks the best score in each column.</figcaption>
+    <div class="split score-overview">
+      <figure class="figure">
+        <h3>Mean scores across generators</h3>
+        <div id="generator-table" class="table-scroll" tabindex="0" role="region" aria-label="Generation model comparison"></div>
+        <figcaption>Scores range from 0 to 10. Highlighting marks the best score in each column.</figcaption>
+      </figure>
+      <figure class="figure radar">
+        <div class="chart-heading">
+          <h3>Score profiles</h3>
+          <label for="radar-framework">Framework <select id="radar-framework"><option value="">All frameworks</option></select></label>
+        </div>
+        <div id="radar-models" class="radar-models" role="group" aria-label="Models shown in score profiles"></div>
+        <canvas id="radar-plot" class="plot radar-plot" role="img" aria-label="Radar chart of generator score profiles"></canvas>
+        <figcaption>Each axis runs from 0 to 10. Risk is shown as 10 − risk, so farther from the center is better on every axis.</figcaption>
+      </figure>
+    </div>
+    <figure class="figure comparison matrix">
+      <div class="chart-heading">
+        <h3>Framework × generator scores</h3>
+        <label for="comparison-metric">Score <select id="comparison-metric"><option value="0">Overall</option><option value="1">Novelty</option><option value="2">Feasibility</option><option value="3">Scientific value</option><option value="4">Research risk</option></select></label>
+      </div>
+      <div id="framework-matrix" class="table-scroll" tabindex="0" role="region" aria-label="Scores across all frameworks and models"></div>
+      <figcaption>Each row holds the framework fixed. Bold marks the best generator in that row. Darker cells indicate better performance for the selected score.</figcaption>
     </figure>
-    <div class="controls">
+    <details class="result-details">
+      <summary>Single-model rankings, disciplines and intervals</summary>
+      <div class="controls">
       <label for="model-select">Generation model</label>
       <select id="model-select"><option value="GPT">GPT-6.2 Sol</option><option value="Gemini">Gemini 4 Neon</option><option value="Sonnet">Claude Sonnet 5.5</option><option value="DeepSeek">DeepSeek V4.1 Flash</option><option value="Qwen">Qwen3.6-27B (historical)</option></select>
       <label for="metric-select">Rank by</label>
       <select id="metric-select"><option value="0">Overall</option><option value="1">Novelty</option><option value="2">Feasibility</option><option value="3">Scientific value</option><option value="4">Research risk (lower is better)</option></select>
-    </div>
-    <div class="split results-layout">
+      </div>
+      <div class="split results-layout">
       <figure class="figure">
         <h3>Framework scores</h3>
         <div id="ranking-table" class="table-scroll" tabindex="0" role="region" aria-label="Framework ranking"></div>
@@ -138,8 +159,8 @@
         <div id="domain-heatmap" class="table-scroll" tabindex="0" role="region" aria-label="Discipline heatmap"></div>
         <figcaption>Each cell averages 24–25 matched proposals. Color intensity uses the same 0–10 scale across generators.</figcaption>
       </figure>
-    </div>
-    <div class="split results-layout comparison">
+      </div>
+      <div class="split results-layout comparison">
       <figure class="figure">
         <h3>Framework means with uncertainty</h3>
         <div id="interval-chart"></div>
@@ -150,8 +171,38 @@
         <div id="iris-table" class="table-scroll" tabindex="0" role="region" aria-label="IRIS generator comparison"></div>
         <figcaption>IRIS ranks first by mean overall score in the GPT-6.2 Sol generation cohort. The table holds the framework fixed.</figcaption>
       </figure>
-    </div>
+      </div>
+    </details>
+    <details class="result-details">
+      <summary>Gemini 4 Neon paired score differences</summary>
+      <div id="gemini-gap-table" class="table-scroll" tabindex="0" role="region" aria-label="Gemini differences and confidence intervals"></div>
+      <p class="note">Differences are Gemini minus the listed model. The 95% intervals resample source papers within each discipline.</p>
+    </details>
     <a class="data-link" href="site-assets/framework-means.csv" download>Download full results · 5 generators × 20 frameworks × 16 criteria</a>
+  </section>
+
+  <section class="band" id="efficiency" aria-labelledby="efficiency-title">
+    <div class="shell section">
+      <header class="section-head">
+        <p class="kicker">Generation efficiency</p>
+        <h2 id="efficiency-title">Time, cost and score</h2>
+        <p>Compare recorded generation runs across frameworks within a model, or compare models using the same framework.</p>
+      </header>
+      <figure class="figure">
+        <div class="controls scatter-controls">
+          <label for="efficiency-view">Compare <select id="efficiency-view"><option value="frameworks">Frameworks</option><option value="models">Models</option></select></label>
+          <label for="efficiency-fixed"><span id="efficiency-fixed-label">Generator</span> <select id="efficiency-fixed"></select></label>
+          <label for="efficiency-x">Horizontal axis <select id="efficiency-x"><option value="0">Runtime</option><option value="1">API cost</option></select></label>
+        </div>
+        <canvas id="efficiency-plot" class="plot efficiency-plot" role="img" aria-label="Scatter plot of generation performance versus benchmark score"></canvas>
+        <div id="efficiency-selection" class="data-selection" aria-live="polite"></div>
+        <details class="result-details">
+          <summary>Scatter plot values</summary>
+          <div id="efficiency-table" class="table-scroll" tabindex="0" role="region" aria-label="Generation performance and scores"></div>
+        </details>
+        <figcaption>Each point represents one 100-paper framework run. Runtime is recorded active batch time and depends on concurrency. Costs are generation API charges in USD. The chart uses the three TeamoRouter runs with per-framework USD accounting.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="band" id="resources" aria-labelledby="resources-title">
