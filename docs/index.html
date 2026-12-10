@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI Science Discovery Bench evaluates scientific question generation across four disciplines, 20 research frameworks and five generation models.">
-  <title>AI Science Discovery Bench</title>
-  <link rel="stylesheet" href="site-assets/style.css?v=10">
+  <meta name="description" content="SciDiscoveryBench evaluates how 20 AI research frameworks and five foundation models generate scientific questions across four disciplines, and compares automated ratings with peer-review evidence.">
+  <title>SciDiscoveryBench</title>
+  <link rel="stylesheet" href="site-assets/style.css?v=11">
   <script defer src="site-assets/data.js?v=9"></script>
   <script defer src="site-assets/app.js?v=9"></script>
   <script defer src="site-assets/charts.js?v=9"></script>
@@ -14,7 +14,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <nav class="shell nav" aria-label="Main navigation">
-    <a class="brand" href="#main">ASD Bench</a>
+    <a class="brand" href="#main">SciDiscoveryBench</a>
     <div class="nav-links"><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#benchmark">Method</a><a href="#peer-review">Peer review</a><a href="#efficiency">Cost</a></div>
   </nav>
 </header>
@@ -23,7 +23,7 @@
     <div class="shell hero-layout">
       <div>
         <p class="kicker">Benchmark for AI scientific discovery</p>
-        <h1 id="title">AI Science<br>Discovery Bench</h1>
+        <h1 id="title">SciDiscovery<wbr>Bench</h1>
         <p class="lede">A matched evaluation of how 20 AI research frameworks turn papers from four disciplines into testable scientific questions.</p>
         <div class="actions">
           <a class="primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
@@ -31,7 +31,7 @@
       </div>
       <aside class="hero-results" aria-labelledby="overview-label">
         <h2 id="overview-label">TL;DR</h2>
-        <p>On the same papers, different AI models led in novelty and feasibility. Frameworks using the same model produced similarly rated proposals at substantially different costs. The model judge aligned more closely with review-derived ratings on feasibility and scientific value than on novelty.</p>
+        <p><strong>Can AI discover scientific questions worth investigating?</strong> SciDiscoveryBench evaluates 20 AI research frameworks and five foundation models across four scientific disciplines using a 16-criterion rubric. We assess automated evaluation by comparing model scores with reference ratings derived from real peer-review comments.</p>
       </aside>
     </div>
     <dl class="shell facts">
@@ -46,7 +46,7 @@
     <header class="section-head"><h2 id="abstract-title">Abstract</h2></header>
     <div class="abstract-copy">
       <p>A scientific research question should extend what a paper has established and specify what evidence could answer it. Evaluating AI-generated questions therefore requires judging both the proposed contribution and the credibility of its validation plan.</p>
-      <p>We introduce <strong>AI Science Discovery Bench</strong>, a benchmark of 100 source papers from computer science, mathematics, physics, and chemistry. We compare 20 research frameworks across five generation model cohorts. Four cohorts use a shared proposal format, and archived Qwen proposals are assessed under the same rubric. GPT-6.2 Sol evaluates anonymized proposals on novelty, feasibility, scientific value, and research risk. On a separate set of 100 OpenReview papers, we compare direct evaluations with reference ratings derived from reviewer comments.</p>
+      <p>We introduce <strong>SciDiscoveryBench</strong>, a benchmark of 100 source papers from computer science, mathematics, physics, and chemistry. We compare 20 research frameworks across five generation model cohorts. Four cohorts use a shared proposal format, and archived Qwen proposals are assessed under the same rubric. GPT-6.2 Sol evaluates anonymized proposals on novelty, feasibility, scientific value, and research risk. On a separate set of 100 OpenReview papers, we compare direct evaluations with reference ratings derived from reviewer comments.</p>
       <p>The generation model with the strongest feasibility differs from the one that leads in novelty and scientific value. Frameworks using the same generator can achieve similar proposal quality at substantially different API costs. Agreement with review-derived ratings is stronger for feasibility and scientific value than for novelty, highlighting where automated evaluations deserve closer scrutiny.</p>
     </div>
   </section>
@@ -108,7 +108,7 @@
       <p>Given a structured summary, each framework proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. The shared schema lets us compare the final proposals across systems.</p>
     </header>
     <figure class="figure workflow">
-      <img src="site-assets/workflow.webp" alt="Workflow covering the shared task, 20 generation frameworks, proposal scoring, the rubric, and separate evaluator validation." width="1750" loading="lazy">
+      <img src="site-assets/benchmark-workflow.webp" alt="Two workflows showing paper-grounded proposal generation and blind scoring, alongside a separate comparison of direct ratings and reference ratings derived from peer reviews." width="1401" height="627" loading="lazy">
     </figure>
     <div class="split dataset">
       <div>
@@ -125,7 +125,7 @@
         </table>
       </div>
       <figure class="figure">
-        <img src="site-assets/benchmark-wordcloud-100.webp" width="1200" alt="Recurring English terms from the titles and abstracts of the 100 benchmark papers." loading="lazy">
+        <div class="word-cloud-image"><img src="site-assets/benchmark-wordcloud-100.webp" width="1200" alt="Recurring English terms from the titles and abstracts of the 100 benchmark papers." loading="lazy"></div>
         <figcaption>Word size follows the number of benchmark papers containing each term in the title or abstract.</figcaption>
       </figure>
     </div>
@@ -183,6 +183,6 @@
   </section>
 
 </main>
-<footer class="shell footer"><span>AI Science Discovery Bench</span><a href="#main">Back to top ↑</a></footer>
+<footer class="shell footer"><span>SciDiscoveryBench</span><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>

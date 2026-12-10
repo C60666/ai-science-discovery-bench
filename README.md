@@ -1,4 +1,4 @@
-# AI Science Discovery Bench
+# SciDiscoveryBench
 
 **A cross-disciplinary benchmark for generating new, testable research questions from source papers.**
 
