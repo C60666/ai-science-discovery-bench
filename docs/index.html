@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI Science Discovery Bench evaluates scientific question generation across four disciplines, 20 research frameworks and five generation models.">
   <title>AI Science Discovery Bench</title>
-  <link rel="stylesheet" href="site-assets/style.css?v=9">
+  <link rel="stylesheet" href="site-assets/style.css?v=10">
   <script defer src="site-assets/data.js?v=9"></script>
   <script defer src="site-assets/app.js?v=9"></script>
   <script defer src="site-assets/charts.js?v=9"></script>
@@ -15,7 +15,7 @@
 <header class="masthead">
   <nav class="shell nav" aria-label="Main navigation">
     <a class="brand" href="#main">ASD Bench</a>
-    <div class="nav-links"><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#benchmark">Method</a><a href="#peer-review">Peer review</a><a href="#efficiency">Cost</a><a href="#resources">Resources</a></div>
+    <div class="nav-links"><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#benchmark">Method</a><a href="#peer-review">Peer review</a><a href="#efficiency">Cost</a></div>
   </nav>
 </header>
 <main id="main">
@@ -27,16 +27,11 @@
         <p class="lede">A matched evaluation of how 20 AI research frameworks turn papers from four disciplines into testable scientific questions.</p>
         <div class="actions">
           <a class="primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
-          <a class="secondary" href="https://github.com/C60666/ai-science-discovery-bench">Code &amp; data <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <aside class="hero-results" aria-labelledby="overview-label">
-        <h2 id="overview-label">Key findings</h2>
-        <ul class="findings">
-          <li><strong>GPT-6.2 Sol leads overall.</strong> It scores 6.936/10, with the highest feasibility and lowest research risk.</li>
-          <li><strong>Gemini 4 Neon leads in novelty.</strong> It also leads in scientific value and ranks second overall at 6.649/10.</li>
-          <li><strong>Framework choice changes cost.</strong> With GPT-6.2 Sol, SciMON scores 7.014 for about $0.27 per 100 proposals.</li>
-        </ul>
+        <h2 id="overview-label">TL;DR</h2>
+        <p>On the same papers, different AI models led in novelty and feasibility. Frameworks using the same model produced similarly rated proposals at substantially different costs. The model judge aligned more closely with review-derived ratings on feasibility and scientific value than on novelty.</p>
       </aside>
     </div>
     <dl class="shell facts">
@@ -49,7 +44,11 @@
 
   <section class="shell section abstract-section" id="abstract" aria-labelledby="abstract-title">
     <header class="section-head"><h2 id="abstract-title">Abstract</h2></header>
-    <p>Research question discovery requires proposing a substantive extension of prior work and identifying a credible test. AI Science Discovery Bench evaluates this task on 100 source papers, with 25 each from computer science, mathematics, physics, and chemistry. We compare 20 research frameworks across five generation model cohorts. Four cohorts use a shared proposal format, and the fifth consists of archived Qwen proposals. GPT-6.2 Sol scores anonymized final proposals on 16 criteria covering novelty, feasibility, scientific value, and research risk. Across 1,999 matched paper–framework pairs, GPT-6.2 Sol has the highest mean overall score (6.936/10), while Gemini 4 Neon ranks second (6.649) and leads in novelty (7.030) and scientific value (7.295). Recorded generation charges also vary across frameworks using the same model. On a separate OpenReview sample of 100 papers, we compare direct GPT-6.2 Sol scores with reference scores derived from 258 reviewer comments. Agreement within one point differs by dimension, from 51.9% for novelty to 92.1% for scientific value. The benchmark combines cross-disciplinary proposal evaluation with paired model comparisons and evidence on how its evaluator aligns with reviewer commentary.</p>
+    <div class="abstract-copy">
+      <p>A scientific research question should extend what a paper has established and specify what evidence could answer it. Evaluating AI-generated questions therefore requires judging both the proposed contribution and the credibility of its validation plan.</p>
+      <p>We introduce <strong>AI Science Discovery Bench</strong>, a benchmark of 100 source papers from computer science, mathematics, physics, and chemistry. We compare 20 research frameworks across five generation model cohorts. Four cohorts use a shared proposal format, and archived Qwen proposals are assessed under the same rubric. GPT-6.2 Sol evaluates anonymized proposals on novelty, feasibility, scientific value, and research risk. On a separate set of 100 OpenReview papers, we compare direct evaluations with reference ratings derived from reviewer comments.</p>
+      <p>The generation model with the strongest feasibility differs from the one that leads in novelty and scientific value. Frameworks using the same generator can achieve similar proposal quality at substantially different API costs. Agreement with review-derived ratings is stronger for feasibility and scientific value than for novelty, highlighting where automated evaluations deserve closer scrutiny.</p>
+    </div>
   </section>
 
   <section class="shell section" id="results" aria-labelledby="results-title">
@@ -101,7 +100,6 @@
         <figcaption>Scores are Gemini minus the listed model. The 95% intervals resample source papers within each discipline.</figcaption>
       </figure>
     </div>
-    <a class="data-link" href="site-assets/framework-means.csv" download>Download full results · 5 generators × 20 frameworks × 16 criteria</a>
   </section>
 
   <section class="shell section" id="benchmark" aria-labelledby="benchmark-title">
@@ -110,7 +108,7 @@
       <p>Given a structured summary, each framework proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. The shared schema lets us compare the final proposals across systems.</p>
     </header>
     <figure class="figure workflow">
-      <a href="site-assets/workflow.webp" aria-label="Open the benchmark workflow at full size"><img src="site-assets/workflow.webp" alt="Workflow covering the shared task, 20 generation frameworks, proposal scoring, the rubric, and separate evaluator validation." width="1750" loading="lazy"></a>
+      <img src="site-assets/workflow.webp" alt="Workflow covering the shared task, 20 generation frameworks, proposal scoring, the rubric, and separate evaluator validation." width="1750" loading="lazy">
     </figure>
     <div class="split dataset">
       <div>
@@ -127,7 +125,7 @@
         </table>
       </div>
       <figure class="figure">
-        <a href="site-assets/benchmark-wordcloud-100.webp" aria-label="Open the benchmark word cloud at full size"><img src="site-assets/benchmark-wordcloud-100.webp" width="1200" alt="Recurring English terms from the titles and abstracts of the 100 benchmark papers." loading="lazy"></a>
+        <img src="site-assets/benchmark-wordcloud-100.webp" width="1200" alt="Recurring English terms from the titles and abstracts of the 100 benchmark papers." loading="lazy">
         <figcaption>Word size follows the number of benchmark papers containing each term in the title or abstract.</figcaption>
       </figure>
     </div>
@@ -162,7 +160,6 @@
           <h3>GPT-6.2 Sol agreement within one point</h3>
           <div id="review-chart" class="review-chart"></div>
           <figcaption>Percent within ±1 point on the 0–10 scale. Each row shows the number of papers with both a direct and a review-derived score.</figcaption>
-          <a class="data-link" href="site-assets/review-alignment.csv" download>Download alignment statistics</a>
         </figure>
       </div>
     </div>
@@ -180,23 +177,11 @@
         </div>
         <canvas id="efficiency-plot" class="plot efficiency-plot" role="img" aria-label="Scatter plot of generation performance versus benchmark score"></canvas>
         <div id="efficiency-selection" class="data-selection" aria-live="polite"></div>
-        <a class="data-link" href="site-assets/gpt-framework-costs.csv" download>Download scores and costs for all 20 frameworks</a>
         <figcaption>Costs are generation API charges in USD per proposal on a log scale. The vertical axis shows the mean overall score under the shared evaluator.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="band" id="resources" aria-labelledby="resources-title">
-    <div class="shell section resources">
-      <h2 id="resources-title">Resources</h2>
-      <ul>
-        <li><a href="site-assets/benchmark-papers.csv" download>100-paper experiment index ↓</a></li>
-        <li><a href="https://github.com/C60666/ai-science-discovery-bench#system-sources">Framework sources ↗</a></li>
-        <li><a href="site-assets/framework-means.csv" download>Framework results ↓</a></li>
-        <li><a href="site-assets/review-alignment.csv" download>Peer-review metrics ↓</a></li>
-      </ul>
-    </div>
-  </section>
 </main>
 <footer class="shell footer"><span>AI Science Discovery Bench</span><a href="#main">Back to top ↑</a></footer>
 </body>
