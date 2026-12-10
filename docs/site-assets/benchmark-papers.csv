@@ -1,0 +1,101 @@
+paper_id,domain,title,version_id,abs_url,pdf_url
+chemistry/2510.18860,chemistry,An Encoder-Decoder Foundation Chemical Language Model for Generative Polymer Design,2510.18860v1,https://arxiv.org/abs/2510.18860v1,https://arxiv.org/pdf/2510.18860v1
+chemistry/2512.04629,chemistry,BioMedGPT-Mol: Multi-task Learning for Molecular Understanding and Generation,2512.04629v2,https://arxiv.org/abs/2512.04629v2,https://arxiv.org/pdf/2512.04629v2
+chemistry/2601.19205,chemistry,EnzyPGM: Pocket-conditioned Generative Model for Substrate-specific Enzyme Design,2601.19205v1,https://arxiv.org/abs/2601.19205v1,https://arxiv.org/pdf/2601.19205v1
+chemistry/2603.05526,chemistry,Chemical Reaction Engineering and Catalysis: AI/ML Workflows and Self-Driving Laboratories,2603.05526v1,https://arxiv.org/abs/2603.05526v1,https://arxiv.org/pdf/2603.05526v1
+chemistry/2603.29723,chemistry,Reinforced Reasoning for End-to-End Retrosynthetic Planning,2603.29723v1,https://arxiv.org/abs/2603.29723v1,https://arxiv.org/pdf/2603.29723v1
+chemistry/2604.12140,chemistry,XANE(3): An E(3)-Equivariant Graph Neural Network for Accurate Prediction of XANES Spectra from Atomic Structures,2604.12140v1,https://arxiv.org/abs/2604.12140v1,https://arxiv.org/pdf/2604.12140v1
+chemistry/2606.02386,chemistry,AgentPLM: Agentic Protein Language Models with Reasoning-Augmented Decoding for Protein Sequence Design,2606.02386v2,https://arxiv.org/abs/2606.02386v2,https://arxiv.org/pdf/2606.02386v2
+chemistry/2606.24045,chemistry,Giant and Continuous Ionic Current Oscillation Induced by Dynamic Surface Charge Regulation in Cylindrical Mesopores,2606.24045v1,https://arxiv.org/abs/2606.24045v1,https://arxiv.org/pdf/2606.24045v1
+chemistry/2606.30929,chemistry,Prebiotic Chemistry Assemblies of L-Cysteine on Defect-Free Pyrite Terraces,2606.30929v1,https://arxiv.org/abs/2606.30929v1,https://arxiv.org/pdf/2606.30929v1
+chemistry/2607.00992,chemistry,Single Chain Expulsion from Diblock Copolymer Micelles with Dense Corona,2607.00992v1,https://arxiv.org/abs/2607.00992v1,https://arxiv.org/pdf/2607.00992v1
+chemistry/2607.17537,chemistry,Multireference Density Matrix Embedding for Spin-Phonon Relaxation,2607.17537v1,https://arxiv.org/abs/2607.17537v1,https://arxiv.org/pdf/2607.17537v1
+chemistry/2607.19521,chemistry,Accounting for Nanofilm Contributions in Interfacial Free Energy Calculations Using Classical Density Functional Theory,2607.19521v1,https://arxiv.org/abs/2607.19521v1,https://arxiv.org/pdf/2607.19521v1
+chemistry/2607.20066,chemistry,Kinetically-Arrested Phase Separation leads to Tunable Domain Structures in Vapor-Deposited Glasses,2607.20066v1,https://arxiv.org/abs/2607.20066v1,https://arxiv.org/pdf/2607.20066v1
+chemistry/2607.20217,chemistry,A Theoretical Framework for the Coupling of Macroscale-Nanoscale Mechanochemical Phenomena in Condensed Matter,2607.20217v1,https://arxiv.org/abs/2607.20217v1,https://arxiv.org/pdf/2607.20217v1
+chemistry/2607.21399,chemistry,Towards more accurate natural orbital functional approximations: including 4-index cumulant contributions,2607.21399v1,https://arxiv.org/abs/2607.21399v1,https://arxiv.org/pdf/2607.21399v1
+chemistry/2608.01799,chemistry,Impedance of an electric double layer capacitor with a multi-component electrolyte,2608.01799v1,https://arxiv.org/abs/2608.01799v1,https://arxiv.org/pdf/2608.01799v1
+chemistry/2608.02931,chemistry,Resolving Peak Shifting Effects in Real-Time Time-Dependent Orbital Propagation Methods Through Nonorthogonal Expansions,2608.02931v1,https://arxiv.org/abs/2608.02931v1,https://arxiv.org/pdf/2608.02931v1
+chemistry/2608.05336,chemistry,Physics-Based Molecular Fingerprints from Spectral Graph Theory Provide Efficient Geometry-Aware Measures of Chemical Similarity,2608.05336v1,https://arxiv.org/abs/2608.05336v1,https://arxiv.org/pdf/2608.05336v1
+chemistry/2608.11283,chemistry,Chemically Meaningful Textualization Enables Explainable Validation of Metal-Organic Frameworks by Large Language Models,2608.11283v1,https://arxiv.org/abs/2608.11283v1,https://arxiv.org/pdf/2608.11283v1
+chemistry/2608.15577,chemistry,Qutrit-Native Spatial-Orbital Encoding for Resource-Efficient Quantum Chemistry Simulation,2608.15577v1,https://arxiv.org/abs/2608.15577v1,https://arxiv.org/pdf/2608.15577v1
+chemistry/2608.16652,chemistry,A nuclear-quantum-corrected machine-learning potential reveals quantum-enhanced hydrogen segregation at general grain boundaries in alpha-iron,2608.16652v1,https://arxiv.org/abs/2608.16652v1,https://arxiv.org/pdf/2608.16652v1
+chemistry/2608.23490,chemistry,PHASE: encoding global protein ensembles with local Hamiltonians and all-atom backmapping,2608.23490v1,https://arxiv.org/abs/2608.23490v1,https://arxiv.org/pdf/2608.23490v1
+chemistry/2608.26231,chemistry,When chemical potential continuity fails: kinetic interface models for hydrogen isotope transport,2608.26231v1,https://arxiv.org/abs/2608.26231v1,https://arxiv.org/pdf/2608.26231v1
+chemistry/2609.00594,chemistry,"GW and Bethe-Salpeter Theory for Molecular Polaritons, Quasiparticles, and Excitons",2609.00594v2,https://arxiv.org/abs/2609.00594v2,https://arxiv.org/pdf/2609.00594v2
+chemistry/2609.13468,chemistry,Symmetry- and Property-Aware Crystal Generation with Reinforcement Learning for Inverse Materials Design,2609.13468v1,https://arxiv.org/abs/2609.13468v1,https://arxiv.org/pdf/2609.13468v1
+computer/2602.09464,computer,AlgoVeri: An Aligned Benchmark for Verified Code Generation on Classical Algorithms,2602.09464v2,https://arxiv.org/abs/2602.09464v2,https://arxiv.org/pdf/2602.09464v2
+computer/2602.22457,computer,CCCL: Node-Spanning GPU Collectives with CXL Memory Pooling,2602.22457v3,https://arxiv.org/abs/2602.22457v3,https://arxiv.org/pdf/2602.22457v3
+computer/2606.23081,computer,SemCEB: A Cardinality Estimation Benchmark for Semantic Operators,2606.23081v1,https://arxiv.org/abs/2606.23081v1,https://arxiv.org/pdf/2606.23081v1
+computer/2607.00122,computer,MeshDNS: A Cooperative DNS Resolution Framework for Resource-Constrained IoT Networks,2607.00122v1,https://arxiv.org/abs/2607.00122v1,https://arxiv.org/pdf/2607.00122v1
+computer/2607.06446,computer,FO Value Discovery and Partial Vertex Cover Discovery,2607.06446v1,https://arxiv.org/abs/2607.06446v1,https://arxiv.org/pdf/2607.06446v1
+computer/2607.06505,computer,Industry Classification of GitHub Repositories Using the North American Industry Classification System (NAICS),2607.06505v1,https://arxiv.org/abs/2607.06505v1,https://arxiv.org/pdf/2607.06505v1
+computer/2607.08963,computer,Improved Error Bounds for Pure Differentially Private Continual Counting via Matrix Factorization,2607.08963v1,https://arxiv.org/abs/2607.08963v1,https://arxiv.org/pdf/2607.08963v1
+computer/2607.12277,computer,Not Only NTP: Extending Training Signal Coverage for Generative Recommendation,2607.12277v1,https://arxiv.org/abs/2607.12277v1,https://arxiv.org/pdf/2607.12277v1
+computer/2607.15469,computer,FLINT: Fingerprinting Federated Learning Architectures from 5G PHY-Layer Side Channels,2607.15469v1,https://arxiv.org/abs/2607.15469v1,https://arxiv.org/pdf/2607.15469v1
+computer/2607.17527,computer,Sidekick: Designing Communication for Effective Multitasking with Computer Use Agents,2607.17527v1,https://arxiv.org/abs/2607.17527v1,https://arxiv.org/pdf/2607.17527v1
+computer/2608.02006,computer,ASTRA: Asynchronous Spatio-Temporal Reconstruction via Trajectory Alignment,2608.02006v3,https://arxiv.org/abs/2608.02006v3,https://arxiv.org/pdf/2608.02006v3
+computer/2608.05674,computer,JoyAI-RA 0.5: Scaling Robot Manipulation Learning via Dual Action Alignment,2608.05674v1,https://arxiv.org/abs/2608.05674v1,https://arxiv.org/pdf/2608.05674v1
+computer/2608.06219,computer,Design and Evaluation of a Touchscreen-Based Teleoperation Interface for Robotic Manipulators,2608.06219v1,https://arxiv.org/abs/2608.06219v1,https://arxiv.org/pdf/2608.06219v1
+computer/2608.08097,computer,OasisKV: Scaling In-Decode KV Cache Beyond HBM with Lookahead Sparse Prefetching,2608.08097v1,https://arxiv.org/abs/2608.08097v1,https://arxiv.org/pdf/2608.08097v1
+computer/2608.13799,computer,Dynamic Multi-Depot Vehicle Routing with Online Requests: Event-Driven Transformer--DRL and Rolling-Horizon Benchmarking,2608.13799v1,https://arxiv.org/abs/2608.13799v1,https://arxiv.org/pdf/2608.13799v1
+computer/2608.15754,computer,Designing Quantum Error Correcting Codes to fit decoders via Reinforcement Learning,2608.15754v1,https://arxiv.org/abs/2608.15754v1,https://arxiv.org/pdf/2608.15754v1
+computer/2608.15954,computer,"Geometric Burning Under $L_1$ and $L_\infty$ Metrics, and Beyond",2608.15954v1,https://arxiv.org/abs/2608.15954v1,https://arxiv.org/pdf/2608.15954v1
+computer/2608.22479,computer,GTA-RAG: Graph-Trajectory-Augmented Reinforcement Learning for Multi-Turn Retrieval-Augmented Reasoning,2608.22479v2,https://arxiv.org/abs/2608.22479v2,https://arxiv.org/pdf/2608.22479v2
+computer/2608.22716,computer,TEE-X: TEE-aware Acceleration Framework for Large Vision Models at the Edge,2608.22716v1,https://arxiv.org/abs/2608.22716v1,https://arxiv.org/pdf/2608.22716v1
+computer/2609.00038,computer,trajectory-judge: What Outcome-Only LLM Judges Miss on Agent Trajectories,2609.00038v1,https://arxiv.org/abs/2609.00038v1,https://arxiv.org/pdf/2609.00038v1
+computer/2609.07048,computer,FreqDoor: A Hidden Trojan in the Frequency Domain for Backdoor Attacks on Vision-Language Models,2609.07048v1,https://arxiv.org/abs/2609.07048v1,https://arxiv.org/pdf/2609.07048v1
+computer/2609.14784,computer,Enhancing Automated Unit Test Generation for NLP Libraries Using Large Language Models,2609.14784v1,https://arxiv.org/abs/2609.14784v1,https://arxiv.org/pdf/2609.14784v1
+computer/2609.15606,computer,VideoScout: Learning Agentic Active Exploration with Adaptive Reasoning Pacing for Long Video Understanding,2609.15606v1,https://arxiv.org/abs/2609.15606v1,https://arxiv.org/pdf/2609.15606v1
+computer/2609.15877,computer,Using Agentic AI for contextualized and multifaceted code review at Ericsson,2609.15877v1,https://arxiv.org/abs/2609.15877v1,https://arxiv.org/pdf/2609.15877v1
+computer/2609.17509,computer,LACE: Layer-Wise Compression for Dynamic Frame Rate Codecs,2609.17509v1,https://arxiv.org/abs/2609.17509v1,https://arxiv.org/pdf/2609.17509v1
+mathematics/2512.19597,mathematics,The monodromy of cyclic Pryms,2512.19597v1,https://arxiv.org/abs/2512.19597v1,https://arxiv.org/pdf/2512.19597v1
+mathematics/2601.08527,mathematics,Sampling via Stochastic Interpolants by Langevin-based Velocity and Initialization Estimation in Flow ODEs,2601.08527v3,https://arxiv.org/abs/2601.08527v3,https://arxiv.org/pdf/2601.08527v3
+mathematics/2602.08942,mathematics,Derived algebras on formal stacks and prismatic gauges,2602.08942v2,https://arxiv.org/abs/2602.08942v2,https://arxiv.org/pdf/2602.08942v2
+mathematics/2604.15191,mathematics,Quantitative Stability of Many-Marginal Schrodinger Bridge,2604.15191v1,https://arxiv.org/abs/2604.15191v1,https://arxiv.org/pdf/2604.15191v1
+mathematics/2605.13792,mathematics,A Derived Legendrian Category for Shifted Contact Stacks,2605.13792v2,https://arxiv.org/abs/2605.13792v2,https://arxiv.org/pdf/2605.13792v2
+mathematics/2605.16594,mathematics,fPINN-DeepONet: A Physics-Informed Operator Learning Framework for Multi-term Time-fractional Mixed Diffusion-wave Equations,2605.16594v1,https://arxiv.org/abs/2605.16594v1,https://arxiv.org/pdf/2605.16594v1
+mathematics/2606.03469,mathematics,Physics-guided correction for operator learning under model misspecification,2606.03469v2,https://arxiv.org/abs/2606.03469v2,https://arxiv.org/pdf/2606.03469v2
+mathematics/2606.22882,mathematics,"A bilinear approach to the finite field restriction problem, II",2606.22882v1,https://arxiv.org/abs/2606.22882v1,https://arxiv.org/pdf/2606.22882v1
+mathematics/2606.23398,mathematics,A first-exit proof of Cusick's sum-of-digits conjecture,2606.23398v2,https://arxiv.org/abs/2606.23398v2,https://arxiv.org/pdf/2606.23398v2
+mathematics/2606.31547,mathematics,A cohomological translation of the Kaplansky radical for profinite groups,2606.31547v2,https://arxiv.org/abs/2606.31547v2,https://arxiv.org/pdf/2606.31547v2
+mathematics/2606.32031,mathematics,Intersection theorems over DG-rings revisited,2606.32031v2,https://arxiv.org/abs/2606.32031v2,https://arxiv.org/pdf/2606.32031v2
+mathematics/2607.12672,mathematics,Negative $K$-theory and Hodge theory,2607.12672v2,https://arxiv.org/abs/2607.12672v2,https://arxiv.org/pdf/2607.12672v2
+mathematics/2607.15408,mathematics,Systems of nonlocal conservation laws: well-posedness and the singular limit for a nonlocal generalized Aw-Rascle-Zhang model,2607.15408v1,https://arxiv.org/abs/2607.15408v1,https://arxiv.org/pdf/2607.15408v1
+mathematics/2607.24716,mathematics,"Controlled theories, categorification, and homotopification",2607.24716v2,https://arxiv.org/abs/2607.24716v2,https://arxiv.org/pdf/2607.24716v2
+mathematics/2607.25495,mathematics,Construction of PBW and canonical bases in the folding extension algebras for symmetrizable types,2607.25495v1,https://arxiv.org/abs/2607.25495v1,https://arxiv.org/pdf/2607.25495v1
+mathematics/2608.04312,mathematics,Achieving First-Order Statistical Improvements in Data-Driven Optimization: From No-Free-Lunch to Amplified Decision Perturbation,2608.04312v1,https://arxiv.org/abs/2608.04312v1,https://arxiv.org/pdf/2608.04312v1
+mathematics/2608.05947,mathematics,On a spectral booksize problem fo non bipartite graphs,2608.05947v1,https://arxiv.org/abs/2608.05947v1,https://arxiv.org/pdf/2608.05947v1
+mathematics/2608.07977,mathematics,A Computable Stochastic Riccati Equations Framework for Mean--Variance Portfolio Selection with Multifactor Stochastic Volatility Model,2608.07977v1,https://arxiv.org/abs/2608.07977v1,https://arxiv.org/pdf/2608.07977v1
+mathematics/2608.14159,mathematics,Counting degrees of vertices in near Goldbach graphs,2608.14159v2,https://arxiv.org/abs/2608.14159v2,https://arxiv.org/pdf/2608.14159v2
+mathematics/2608.16865,mathematics,Unitary Yang--Baxter Operators: Towards a Classification,2608.16865v1,https://arxiv.org/abs/2608.16865v1,https://arxiv.org/pdf/2608.16865v1
+mathematics/2609.06845,mathematics,Polynomial Lower Bounds for Anticanonical Volumes of Weak Fano Surfaces,2609.06845v2,https://arxiv.org/abs/2609.06845v2,https://arxiv.org/pdf/2609.06845v2
+mathematics/2609.07683,mathematics,Modeling Brain MRI Using Persistent Homology and Multilevel Functional Data Analysis,2609.07683v1,https://arxiv.org/abs/2609.07683v1,https://arxiv.org/pdf/2609.07683v1
+mathematics/2609.12110,mathematics,Poincaré duality for pro-étale $\mathbf{Q}_p$-local systems,2609.12110v1,https://arxiv.org/abs/2609.12110v1,https://arxiv.org/pdf/2609.12110v1
+mathematics/2609.12196,mathematics,Property $(T)$ and nonlinearity of mapping class group quotients,2609.12196v1,https://arxiv.org/abs/2609.12196v1,https://arxiv.org/pdf/2609.12196v1
+mathematics/2609.18913,mathematics,A Walk From Free Probability to Matrix Discrepancy II: Weaver's Problem and the Kadison-Singer Conjecture,2609.18913v1,https://arxiv.org/abs/2609.18913v1,https://arxiv.org/pdf/2609.18913v1
+physics/2602.14282,physics,Quantum Geometry Effects in Quantum Field Theory: Hamiltonian constraint Generates Gravity-Matter Entanglement,2602.14282v1,https://arxiv.org/abs/2602.14282v1,https://arxiv.org/pdf/2602.14282v1
+physics/2603.04475,physics,Commissioning and Full Realization of the PLASEN System at BRIF,2603.04475v1,https://arxiv.org/abs/2603.04475v1,https://arxiv.org/pdf/2603.04475v1
+physics/2603.25081,physics,Extracting Resonance Width from Lattice Quantum Monte Carlo Simulations Using Analytical Continuation Method,2603.25081v2,https://arxiv.org/abs/2603.25081v2,https://arxiv.org/pdf/2603.25081v2
+physics/2606.09638,physics,Data-driven discovery of governing differential equations across physical systems,2606.09638v1,https://arxiv.org/abs/2606.09638v1,https://arxiv.org/pdf/2606.09638v1
+physics/2606.09985,physics,Bootstrap Cone of the Multicritical Deconfined Quantum Critical Point,2606.09985v1,https://arxiv.org/abs/2606.09985v1,https://arxiv.org/pdf/2606.09985v1
+physics/2606.21945,physics,Beyond Data-Driven: How Physics-Informed Neural Networks are Reshaping Multi-Physics Design and Discovery,2606.21945v1,https://arxiv.org/abs/2606.21945v1,https://arxiv.org/pdf/2606.21945v1
+physics/2606.24800,physics,The Interplay of Thermal Melting and Pump Driven Melting of Charge Order: A Two-Temperature Study of the Holstein Model,2606.24800v1,https://arxiv.org/abs/2606.24800v1,https://arxiv.org/pdf/2606.24800v1
+physics/2606.25024,physics,Local spectroscopy of anyons bound to charge traps,2606.25024v1,https://arxiv.org/abs/2606.25024v1,https://arxiv.org/pdf/2606.25024v1
+physics/2606.30720,physics,Complex Conformal Manifolds,2606.30720v2,https://arxiv.org/abs/2606.30720v2,https://arxiv.org/pdf/2606.30720v2
+physics/2606.31385,physics,Reconfigurable wavelength-encoded stochastic illumination for active hyperspectral imaging,2606.31385v1,https://arxiv.org/abs/2606.31385v1,https://arxiv.org/pdf/2606.31385v1
+physics/2607.06683,physics,Universal purification dynamics of monitored Clifford circuits,2607.06683v1,https://arxiv.org/abs/2607.06683v1,https://arxiv.org/pdf/2607.06683v1
+physics/2607.13228,physics,Some Remarks on the Spectral Geometry of the Gribov Horizon,2607.13228v2,https://arxiv.org/abs/2607.13228v2,https://arxiv.org/pdf/2607.13228v2
+physics/2607.13523,physics,Weak charged current induced electron and positron scattering off proton at JLab and MAMI energies,2607.13523v1,https://arxiv.org/abs/2607.13523v1,https://arxiv.org/pdf/2607.13523v1
+physics/2607.21283,physics,Zipoy--Voorhees spacetime with Maxwell and dilaton fields: exact solution and equatorial geodesics,2607.21283v1,https://arxiv.org/abs/2607.21283v1,https://arxiv.org/pdf/2607.21283v1
+physics/2607.28713,physics,Searching for Population III stars with line intensity mapping cross-correlations,2607.28713v1,https://arxiv.org/abs/2607.28713v1,https://arxiv.org/pdf/2607.28713v1
+physics/2608.02121,physics,Hybrid Kinetic-MHD Simulations of Drift-Orbit Effects on the Stability and Non-Linear Dynamics of Runaway Electron Beams,2608.02121v1,https://arxiv.org/abs/2608.02121v1,https://arxiv.org/pdf/2608.02121v1
+physics/2608.14124,physics,Adiabatic perturbation theory for the $F=1$ spinor nonlinear Schrödinger equation with nonvanishing boundary conditions,2608.14124v1,https://arxiv.org/abs/2608.14124v1,https://arxiv.org/pdf/2608.14124v1
+physics/2608.26857,physics,A Bayesian Framework for Constraining Magnetar Magnetic Fields from Repeating FRB Statistics,2608.26857v1,https://arxiv.org/abs/2608.26857v1,https://arxiv.org/pdf/2608.26857v1
+physics/2609.05716,physics,Landau and cluster structures of one-loop amplitudes in ${\mathcal N}=4$ SYM in dimensional regularization,2609.05716v1,https://arxiv.org/abs/2609.05716v1,https://arxiv.org/pdf/2609.05716v1
+physics/2609.06471,physics,Generation of entanglement statistics with a large-scale integrated photonic-electronic circuit,2609.06471v1,https://arxiv.org/abs/2609.06471v1,https://arxiv.org/pdf/2609.06471v1
+physics/2609.07572,physics,Aggressive Phase Separation in Dense Mixtures of Passive and Active Particles,2609.07572v1,https://arxiv.org/abs/2609.07572v1,https://arxiv.org/pdf/2609.07572v1
+physics/2609.09733,physics,Fractional Chern Insulators in Twisted Bilayer Optical Lattices,2609.09733v2,https://arxiv.org/abs/2609.09733v2,https://arxiv.org/pdf/2609.09733v2
+physics/2609.15477,physics,Engineering dissipation and control pulses for high-fidelity fault-tolerance quantum computing,2609.15477v1,https://arxiv.org/abs/2609.15477v1,https://arxiv.org/pdf/2609.15477v1
+physics/2609.17363,physics,QCD phase structure at high baryon density,2609.17363v1,https://arxiv.org/abs/2609.17363v1,https://arxiv.org/pdf/2609.17363v1
+physics/2609.19454,physics,Notes on de Sitter space,2609.19454v1,https://arxiv.org/abs/2609.19454v1,https://arxiv.org/pdf/2609.19454v1

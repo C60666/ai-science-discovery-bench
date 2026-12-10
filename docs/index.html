@@ -6,8 +6,8 @@
   <meta name="description" content="AI Science Discovery Bench evaluates scientific question generation across four disciplines, 20 research frameworks and five generation models.">
   <title>AI Science Discovery Bench</title>
   <link rel="stylesheet" href="site-assets/style.css">
-  <script defer src="site-assets/data.js?v=5"></script>
-  <script defer src="site-assets/app.js?v=5"></script>
+  <script defer src="site-assets/data.js?v=6"></script>
+  <script defer src="site-assets/app.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
       </aside>
     </div>
     <dl class="shell facts">
-      <div><dt>Corpus</dt><dd>1,000 <span>papers</span></dd></div>
+      <div><dt>Source papers</dt><dd>100 <span>papers</span></dd></div>
       <div><dt>Disciplines</dt><dd>4 <span>fields</span></dd></div>
       <div><dt>Main experiment</dt><dd>20 <span>frameworks</span></dd></div>
       <div><dt>Rubric</dt><dd>16 <span>criteria</span></dd></div>
@@ -56,20 +56,20 @@
     <div class="split dataset">
       <div>
         <h3>Corpus and experiment coverage</h3>
-        <p>The public index covers 96 research directions. The main experiment draws 25 source papers per discipline, for a total of 100 shared across 20 frameworks and five generator cohorts.</p>
+        <p>All 20 frameworks and five generator cohorts use the same 100 source papers, with 25 papers in each discipline.</p>
         <table class="plain">
-          <thead><tr><th scope="col">Discipline</th><th scope="col">Corpus</th><th scope="col">Evaluated</th></tr></thead>
+          <thead><tr><th scope="col">Discipline</th><th scope="col">Papers</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Computer science</th><td>250</td><td>25</td></tr>
-            <tr><th scope="row">Mathematics</th><td>250</td><td>25</td></tr>
-            <tr><th scope="row">Physics</th><td>250</td><td>25</td></tr>
-            <tr><th scope="row">Chemistry</th><td>250</td><td>25</td></tr>
+            <tr><th scope="row">Computer science</th><td>25</td></tr>
+            <tr><th scope="row">Mathematics</th><td>25</td></tr>
+            <tr><th scope="row">Physics</th><td>25</td></tr>
+            <tr><th scope="row">Chemistry</th><td>25</td></tr>
           </tbody>
         </table>
       </div>
       <figure class="figure">
-        <a href="site-assets/corpus-wordcloud.webp" aria-label="Open the corpus word cloud at full size"><img src="site-assets/corpus-wordcloud.webp" width="1750" alt="English terms recurring across the titles and abstracts of the 1,000-paper corpus." loading="lazy"></a>
-        <figcaption>Recurring English terms across the titles and abstracts of the 1,000-paper corpus. Size encodes paper frequency.</figcaption>
+        <a href="site-assets/benchmark-wordcloud-100.webp" aria-label="Open the benchmark word cloud at full size"><img src="site-assets/benchmark-wordcloud-100.webp" width="1200" alt="Recurring English terms from the titles and abstracts of the 100 benchmark papers." loading="lazy"></a>
+        <figcaption>Word size follows the number of benchmark papers containing each term in the title or abstract.</figcaption>
       </figure>
     </div>
     <h3>The evaluation rubric</h3>
@@ -87,24 +87,23 @@
       <header class="section-head">
         <p class="kicker">Evaluator validation</p>
         <h2 id="review-title">What do peer reviews support?</h2>
-        <p>On a separate OpenReview sample, we compare direct rubric scores for each paper’s central research question with rubric scores mapped from reviewer comments.</p>
+        <p>On a separate OpenReview sample, we compare GPT-6.2 Sol’s direct rubric scores for each paper’s central research question with its rubric scores derived from reviewer comments.</p>
       </header>
       <div class="split review-layout">
         <div class="review-copy">
           <p class="review-count"><strong>258</strong> retained reviews</p>
-          <p>100 papers across ICLR 2026 (52), ICML 2026 (36), and NeurIPS 2026 (12). The mapping produced 1,553 of 1,600 criterion scores and 79 complete totals in the DeepSeek reference run.</p>
+          <p>100 papers across ICLR 2026 (52), ICML 2026 (36), and NeurIPS 2026 (12). The GPT-6.2 Sol mapping produced <span id="review-criterion-count">1,285</span> of 1,600 criterion scores and <span id="review-total-count">13</span> complete reference totals.</p>
           <ol class="steps">
             <li>Identify the paper’s central question.</li>
             <li>Map relevant passages to the 16 rubric criteria. Leave unsupported items missing.</li>
             <li>Compare direct and review-mapped scores on common papers for each dimension.</li>
           </ol>
-          <p class="note">Reference scores are model interpretations of reviewer text. A separate blinded expert A/B preference pilot is planned.</p>
+          <p class="note">Reference scores reflect GPT-6.2 Sol’s interpretation of reviewer text.</p>
         </div>
         <figure class="figure">
-          <h3>Agreement within one point</h3>
-          <div class="legend"><span class="deepseek">DeepSeek V4.1 Flash</span><span class="gpt">GPT-6.2 Sol</span></div>
+          <h3>GPT-6.2 Sol agreement within one point</h3>
           <div id="review-chart" class="review-chart"></div>
-          <figcaption>Percent within ±1 point on the native 0–10 scale. Each row shows its common-pair sample size. The overall comparison uses 10 pairs.</figcaption>
+          <figcaption>Percent within ±1 point on the 0–10 scale. Each row shows the number of papers with both a direct and a review-derived score.</figcaption>
           <a class="data-link" href="site-assets/review-alignment.csv" download>Download alignment statistics</a>
         </figure>
       </div>
@@ -159,7 +158,7 @@
     <div class="shell section resources">
       <h2 id="resources-title">Resources</h2>
       <ul>
-        <li><a href="https://github.com/C60666/ai-science-discovery-bench/blob/main/data/papers.jsonl">Versioned paper index ↗</a></li>
+        <li><a href="site-assets/benchmark-papers.csv" download>100-paper experiment index ↓</a></li>
         <li><a href="https://github.com/C60666/ai-science-discovery-bench#system-sources">Framework sources ↗</a></li>
         <li><a href="site-assets/framework-means.csv" download>Framework results ↓</a></li>
         <li><a href="site-assets/review-alignment.csv" download>Peer-review metrics ↓</a></li>

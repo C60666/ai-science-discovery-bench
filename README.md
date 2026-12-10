@@ -6,7 +6,7 @@
 
 Large language models are enabling research agents to analyze literature, develop ideas, and plan experiments. Understanding an existing study and discovering a valuable new research question are different capabilities. Question discovery requires substantive novelty, scientific importance, and a credible route to an answer.
 
-**AI Science Discovery Bench** provides a cross-disciplinary corpus of **1,000 papers** spanning **computer science, mathematics, physics, and chemistry**, with **96 covered research directions**. It evaluates research questions through **four dimensions and 16 criteria**: novelty, feasibility, scientific value, and research risk. The reference comparison covers **20 AI research systems**, with their papers, affiliations, and official repositories listed below.
+**AI Science Discovery Bench** evaluates scientific question discovery using **100 source papers** across **computer science, mathematics, physics, and chemistry**. It evaluates research questions through **four dimensions and 16 criteria**: novelty, feasibility, scientific value, and research risk. The comparison covers **20 AI research systems**, with their papers, affiliations, and official repositories listed below.
 
 This release provides a versioned paper index, a runnable model-based evaluator, the full scoring rubric, and an aggregate reference leaderboard. It helps researchers compare question-discovery methods using a consistent evaluation protocol.
 
@@ -26,7 +26,7 @@ The matched experiment weights novelty, feasibility, scientific value, and rever
 
 ### Peer-review alignment
 
-On a separate set of 100 OpenReview papers, we mapped 258 reviewer comments to rubric scores and compared those model-derived references with direct question scores. The alignment report gives agreement within one point and mean absolute error by dimension, using common pairs for both evaluators.
+On a separate set of 100 OpenReview papers, GPT‑6.2 Sol mapped 258 reviewer comments to rubric scores. We compared its review-derived reference scores with its direct question scores. The alignment report gives agreement within one point and mean absolute error by dimension.
 
 [Framework means and intervals](docs/site-assets/framework-means.csv) · [Peer-review alignment statistics](docs/site-assets/review-alignment.csv)
 
@@ -38,51 +38,19 @@ On a separate set of 100 OpenReview papers, we mapped 258 reviewer comments to r
 
 ## Dataset
 
-| Domain | Papers | Covered research directions |
-| --- | ---: | ---: |
-| Computer science | 250 | 31 |
-| Mathematics | 250 | 23 |
-| Physics | 250 | 26 |
-| Chemistry | 250 | 16 |
-| **Total** | **1,000** | **96** |
+| Domain | Papers |
+| --- | ---: |
+| Computer science | 25 |
+| Mathematics | 25 |
+| Physics | 25 |
+| Chemistry | 25 |
+| **Total** | **100** |
 
-The full paper index is available in [`data/papers.jsonl`](data/papers.jsonl). Each record includes a persistent ID, pinned arXiv version, title, abstract, authors, source links, PDF size, and SHA-256. Record fields and counting conventions are documented below.
+The [100-paper experiment index](docs/site-assets/benchmark-papers.csv) lists the title, discipline, pinned arXiv version and source links for each paper.
 
-<details>
-<summary>Paper record fields and dataset conventions</summary>
+![English research keywords across the 100 benchmark papers](docs/site-assets/benchmark-wordcloud-100.webp)
 
-The corpus snapshot is dated **2026-09-17**; the release version is **0.1.0**. The index is UTF-8 JSONL with one paper per line.
-
-| Fields | Meaning |
-| --- | --- |
-| `paper_id`, `domain`, `arxiv_id`, `version_id` | Unique domain/arXiv-ID key, benchmark domain, original identifier, and pinned version. |
-| `title`, `abstract`, `authors` | Original scientific metadata from arXiv. |
-| `published`, `updated`, `primary_category`, `categories` | Publication and version timestamps and original arXiv categories. |
-| `doi`, `journal_ref`, `abs_url`, `pdf_url` | Recorded publication references and version-specific source links; unavailable references may be empty. |
-| `selection_bucket`, `quota_topic_id` | Sampling source and assigned research-direction quota, where present. |
-| `keyword_topic_matches`, `macro_labels` | Archived keyword matches and broad labels; original source-language values are preserved. |
-| `pdf_sha256`, `pdf_bytes` | Expected PDF hash and size from the archived download inventory; this release did not download the PDFs again. |
-| `pdf_license`, `pdf_license_status` | Unverified full-text permission is recorded as `null` / `not_verified`, not assumed to allow redistribution. |
-
-`keyword_direction` identifies direction-based quota sampling; `recent_complement` identifies recent-paper complements and may have no quota topic. The 96 covered directions are counted from quota topics with at least one selected paper, yielding 31 in computer science, 23 in mathematics, 26 in physics, and 16 in chemistry. These labels are not a mutually exclusive expert classification of all papers. No train/validation/test partition is supplied.
-
-</details>
-
-
-![English research keywords across all 1,000 papers](assets/research-areas-wordcloud.png)
-
-The cloud shows 140 recurring English research terms counted across the titles and abstracts of all 1,000 papers. Larger words occur in more papers. Position and color do not indicate scientific importance or system performance.
-
-### Retrieve the PDFs
-
-PDFs are not stored in this Git repository. The paper index records pinned URLs, expected file sizes, and SHA-256 hashes for approximately 3.58 GB of archived PDFs. The downloader reads this same index; no separate download list is required.
-
-```bash
-python scripts/download_pdfs.py --dry-run --limit 5
-python scripts/download_pdfs.py --output data/pdfs --limit 5
-```
-
-The downloader verifies files and never silently substitutes the latest paper version. Availability for download does not establish permission to redistribute a PDF. Per-paper licenses remain unverified; see [Third-party notices](THIRD_PARTY_NOTICES.md#paper-pdfs).
+Word size follows the number of benchmark papers containing each term in the title or abstract.
 
 ## Evaluation Framework
 

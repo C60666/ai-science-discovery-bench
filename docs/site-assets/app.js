@@ -61,13 +61,13 @@ function renderModelOverview() {
 
 function renderReviewChart() {
   const names = { Novelty: "Novelty", Feasibility: "Feasibility", Value: "Scientific value", Risk: "Research risk", Total: "Overall" };
-  byId("review-chart").innerHTML = benchmark.review.map(([key, n, deepseek, gpt]) => {
-    const bars = [[deepseek, "deepseek", modelNames.DeepSeek], [gpt, "gpt", modelNames.GPT]].map(([value, cls, name]) =>
-      `<div class="review-bar ${cls}" aria-label="${name}: ${value.toFixed(1)} percent"><span class="track" aria-hidden="true">
-        <span style="width:${value}%"></span></span><span aria-hidden="true">${value.toFixed(1)}%</span></div>`
-    ).join("");
-    return `<div class="review-row"><div class="review-label">${names[key]} <small>n = ${n}</small></div><div>${bars}</div></div>`;
-  }).join("");
+  byId("review-criterion-count").textContent = benchmark.reviewCoverage.items.toLocaleString("en-US");
+  byId("review-total-count").textContent = benchmark.reviewCoverage.totals;
+  byId("review-chart").innerHTML = benchmark.review.map(([key, n, agreement]) =>
+    `<div class="review-row"><div class="review-label">${names[key]} <small>n = ${n}</small></div>
+      <div class="review-bar"><span class="track" aria-hidden="true"><span style="width:${agreement}%"></span></span>
+        <span>${agreement.toFixed(1)}%</span></div></div>`
+  ).join("");
 }
 
 function renderIntervals(frameworks) {
