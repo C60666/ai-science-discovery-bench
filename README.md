@@ -12,16 +12,17 @@ This release provides a versioned paper index, a runnable model-based evaluator,
 
 ## Matched experiment
 
-The updated comparison evaluates **8,000 proposals** from 20 frameworks and four generation models on the same 100 source papers, with 25 papers in each discipline. The project page includes a filterable leaderboard, discipline heatmaps, paper-bootstrap confidence intervals, and a fixed-framework comparison using IRIS.
+The benchmark generated **10,000 proposals** from 20 frameworks and five generation models on the same 100 source papers, with 25 papers in each discipline. The results below use **1,999 paper–framework pairs** with scores available for all five generators. The project page includes a filterable leaderboard, discipline heatmaps, paper-bootstrap confidence intervals, and a fixed-framework comparison using IRIS.
 
 | Generation model | Mean overall score |
 | --- | ---: |
 | GPT-6.2 Sol | 6.936 |
-| Claude Sonnet 5.5 | 6.268 |
+| Gemini 4 Neon | 6.649 |
+| Claude Sonnet 5.5 | 6.267 |
 | DeepSeek V4.1 Flash | 6.245 |
 | Qwen3.6-27B (historical proposals) | 5.635 |
 
-The matched experiment weights novelty, feasibility, scientific value, and reversed research risk at 30%, 30%, 30%, and 10%. The original evaluation protocol and Qwen leaderboard are documented below.
+The matched experiment weights novelty, feasibility, scientific value, and reversed research risk at 30%, 30%, 30%, and 10%.
 
 ### Peer-review alignment
 
@@ -268,4 +269,3 @@ Affiliations describe the original authorship and do not imply participation in 
 Original code, documentation, rubric, and project-authored compilation content are released under the **MIT License**. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 Original arXiv metadata, paper full texts, and third-party systems retain their own licenses. Citing a system's paper or repository does not relicense its implementation under MIT. The third-party notices explain the applicable boundaries.
-

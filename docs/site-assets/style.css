@@ -103,9 +103,6 @@ th[scope="row"] { font-weight: 590; }
 .best { font-weight: 750; background: #e1eee8; }
 .heat { border: 2px solid white; }
 .data-link { display: inline-block; margin-top: 12px; font-weight: 650; font-size: .86rem; }
-.release-note { margin-top: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
-.release-note summary { cursor: pointer; font-weight: 650; }
-.release-note p { max-width: 76ch; color: var(--muted); margin-bottom: 0; }
 .interval-row { display: grid; grid-template-columns: minmax(84px, 38%) 1fr auto; gap: 9px; align-items: center; font-size: .8rem; margin: 9px 0; }
 .interval-track { position: relative; display: block; height: 10px; border-bottom: 1px solid #d8e3dc; }
 .interval-range, .interval-point { position: absolute; background: var(--teal); top: 5px; height: 2px; }
@@ -129,4 +126,3 @@ th[scope="row"] { font-weight: 590; }
   .facts > div:nth-child(n+3) { border-top: 1px solid #b4c9be; }
   .review-row { grid-template-columns: minmax(80px, 32%) 1fr; }
 }
-

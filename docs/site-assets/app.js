@@ -3,6 +3,7 @@
 const benchmark = window.BENCHMARK;
 const modelNames = {
   GPT: "GPT-6.2 Sol",
+  Gemini: "Gemini 4 Neon",
   Sonnet: "Claude Sonnet 5.5",
   DeepSeek: "DeepSeek V4.1 Flash",
   Qwen: "Qwen3.6-27B"
@@ -126,9 +127,13 @@ const iris = Object.entries(benchmark.models).map(([key, entry]) =>
 const irisBest = bestScores(iris.map(([, values]) => values));
 makeTable("iris-table", ["Generator", ...scoreNames],
   iris.map(([name, values]) => [name, ...highlighted(values.slice(0, 5), irisBest)]), 0);
+const generators = Object.entries(benchmark.models).sort((a, b) => b[1].mean[0] - a[1].mean[0]);
+const generatorBest = bestScores(generators.map(([, entry]) => entry.mean));
+makeTable("generator-table", ["Generator", ...scoreNames],
+  generators.map(([name, entry]) => [modelNames[name], ...highlighted(entry.mean.slice(0, 5), generatorBest)]), 0);
+byId("matched-count").textContent = benchmark.matchedCells.toLocaleString("en-US");
 renderModelOverview();
 renderReviewChart();
 renderResults();
 byId("model-select").addEventListener("change", renderResults);
 byId("metric-select").addEventListener("change", renderResults);
-
