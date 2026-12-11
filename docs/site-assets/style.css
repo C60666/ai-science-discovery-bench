@@ -90,6 +90,12 @@ td { font-variant-numeric: tabular-nums; }
 select { max-width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #809b93; border-radius: 4px; padding: 7px 9px; }
 .results-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .comparison { margin-block: 24px 14px; align-items: stretch; }
+.key-findings { margin-bottom: 24px; border-top: 3px solid var(--teal); }
+.findings-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px 44px; margin: 0; padding-left: 1.5em; }
+.findings-list li { padding-left: .25em; }
+.findings-list li::marker { color: var(--teal); font-weight: 750; }
+.findings-list h4 { font-size: 1.13rem; line-height: 1.3; }
+.findings-list p { margin: 7px 0 0; color: var(--muted); font-size: .94rem; }
 .score-overview { display: grid; gap: 24px; }
 .score-overview > figure:first-child table td,
 .score-overview > figure:first-child table th { padding-block: 12px; }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SciDiscoveryBench evaluates how 20 AI research frameworks and five foundation models generate scientific questions across four disciplines, and compares automated ratings with peer-review evidence.">
   <title>SciDiscoveryBench</title>
-  <link rel="stylesheet" href="site-assets/style.css?v=12">
+  <link rel="stylesheet" href="site-assets/style.css?v=13">
   <script defer src="site-assets/data.js?v=10"></script>
   <script defer src="site-assets/app.js?v=10"></script>
   <script defer src="site-assets/charts.js?v=9"></script>
@@ -54,6 +54,27 @@
       <h2 id="results-title">Benchmark results</h2>
       <p>We compare the five generation models on paper–framework pairs with scores available for every model. GPT-6.2 Sol evaluated all cohorts, including the archived Qwen proposals.</p>
     </header>
+    <section class="figure key-findings" id="key-findings" aria-labelledby="key-findings-title">
+      <h3 id="key-findings-title">Key Findings</h3>
+      <ol class="findings-list">
+        <li>
+          <h4>No single model excels across all scientific dimensions.</h4>
+          <p>Generation models exhibit distinct strengths in scientific question discovery. The model achieving the highest feasibility score differs from the one leading in novelty and scientific value.</p>
+        </li>
+        <li>
+          <h4>Higher generation costs do not necessarily yield better research questions.</h4>
+          <p>Under the same generation model, research frameworks achieve comparable overall scores despite substantially different generation costs, highlighting differences in cost-effectiveness.</p>
+        </li>
+        <li>
+          <h4>Automated evaluation shows alignment with peer-review evidence.</h4>
+          <p>For 91.8% of papers with complete paired scores, the difference between automated and review-derived total scores is within one point on a ten-point scale.</p>
+        </li>
+        <li>
+          <h4>Scientific question quality cannot be fully captured by a single score.</h4>
+          <p>Agreement with peer-review evidence varies across evaluation dimensions, with feasibility and scientific value showing stronger alignment than novelty. Overall rankings can obscure these differences as well as the distinct strengths of research systems.</p>
+        </li>
+      </ol>
+    </section>
     <div class="score-overview">
       <figure class="figure">
         <h3>Mean scores across generators</h3>
