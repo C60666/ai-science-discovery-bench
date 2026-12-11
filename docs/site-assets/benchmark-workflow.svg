@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1401 627" role="img" aria-labelledby="title description">
+  <title id="title">Benchmark evaluation and review-score alignment</title>
+  <desc id="description">The system benchmark uses 100 source papers. A separate validation experiment uses 774 peer reviews from 300 OpenReview submissions.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #22343b; font-size: 23px; }
+    .heading { font-size: 31px; font-weight: 750; }
+    .label { font-size: 25px; font-weight: 750; }
+    .benchmark .heading, .benchmark .label { fill: #075f56; }
+    .validation .heading, .validation .label { fill: #424d81; }
+    .benchmark rect { fill: #eff8f6; stroke: #a2c9c0; }
+    .validation rect { fill: #f4f5fa; stroke: #b5bad4; }
+    rect { stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#48636a"/>
+    </marker>
+  </defs>
+  <g class="benchmark">
+    <text class="heading" x="8" y="36">Benchmark evaluation</text>
+    <g text-anchor="middle">
+      <rect x="8" y="70" width="666" height="119" rx="13"/>
+      <text class="label" x="341" y="111">100 source papers</text>
+      <text x="341" y="148">25 each in CS, mathematics, physics, and chemistry</text>
+      <rect x="8" y="218" width="666" height="112" rx="13"/>
+      <text class="label" x="341" y="260">20 frameworks and five generator cohorts</text>
+      <text x="341" y="296">One final proposal per paper and framework</text>
+      <rect x="8" y="359" width="666" height="102" rx="13"/>
+      <text class="label" x="341" y="400">Blind evaluation by an LLM judge</text>
+      <text x="341" y="435">A common rubric with 16 criteria</text>
+      <rect x="8" y="490" width="666" height="115" rx="13"/>
+      <text class="label" x="341" y="532">Paired scores and generation cost</text>
+      <text x="341" y="569">1,999 matched paper–framework pairs</text>
+    </g>
+  </g>
+  <g class="validation">
+    <text class="heading" x="725" y="36">Reviewer-comment alignment</text>
+    <g text-anchor="middle">
+      <rect x="725" y="70" width="668" height="119" rx="13"/>
+      <text class="label" x="1059" y="110">300 separate OpenReview submissions</text>
+      <text x="1059" y="149">774 official reviews with reviewer confidence ≥ 4</text>
+      <rect x="725" y="244" width="318" height="153" rx="13"/>
+      <text class="label" x="884" y="286">Direct scoring</text>
+      <text x="884" y="327">LLM judge scores</text>
+      <text x="884" y="359">the central question</text>
+      <rect x="1075" y="244" width="318" height="153" rx="13"/>
+      <text class="label" x="1234" y="286">Review mapping</text>
+      <text x="1234" y="327">LLM judge maps review</text>
+      <text x="1234" y="359">evidence to rubric scores</text>
+      <rect x="725" y="490" width="668" height="115" rx="13"/>
+      <text class="label" x="1059" y="532">Agreement by dimension</text>
+      <text x="1059" y="569">Report agreement within ±1 point on paired scores</text>
+    </g>
+  </g>
+  <g stroke="#48636a" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="341" y1="193" x2="341" y2="210"/>
+    <line x1="341" y1="334" x2="341" y2="351"/>
+    <line x1="341" y1="465" x2="341" y2="482"/>
+    <line x1="884" y1="194" x2="884" y2="236"/>
+    <line x1="1234" y1="194" x2="1234" y2="236"/>
+    <line x1="884" y1="402" x2="884" y2="482"/>
+    <line x1="1234" y1="402" x2="1234" y2="482"/>
+  </g>
+</svg>

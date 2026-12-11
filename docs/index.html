@@ -6,7 +6,7 @@
   <meta name="description" content="SciDiscoveryBench evaluates how 20 AI research frameworks and five foundation models generate scientific questions across four disciplines, and compares automated ratings with peer-review evidence.">
   <title>SciDiscoveryBench</title>
   <link rel="stylesheet" href="site-assets/style.css?v=12">
-  <script defer src="site-assets/data.js?v=9"></script>
+  <script defer src="site-assets/data.js?v=10"></script>
   <script defer src="site-assets/app.js?v=9"></script>
   <script defer src="site-assets/charts.js?v=9"></script>
 </head>
@@ -105,7 +105,7 @@
       <p>Given a structured summary, each framework proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. The shared schema lets us compare the final proposals across systems.</p>
     </header>
     <figure class="figure workflow">
-      <img src="site-assets/benchmark-workflow.webp" alt="Two workflows showing paper-grounded proposal generation and blind scoring, alongside a separate comparison of direct ratings and reference ratings derived from peer reviews." width="1401" height="627" loading="lazy">
+      <img src="site-assets/benchmark-workflow.svg" alt="Benchmark workflow for 100 source papers and a separate validation workflow comparing direct LLM scores with scores mapped from 774 reviews of 300 OpenReview papers." width="1401" height="627" loading="lazy">
     </figure>
     <div class="split dataset">
       <div>
@@ -144,12 +144,13 @@
       </header>
       <div class="split review-layout">
         <div class="review-copy">
-          <p class="review-count"><strong>258</strong> retained reviews</p>
-          <p>100 papers across ICLR 2026 (52), ICML 2026 (36), and NeurIPS 2026 (12). The GPT-6.2 Sol mapping produced <span id="review-criterion-count">1,285</span> of 1,600 criterion scores and <span id="review-total-count">13</span> complete reference totals.</p>
+          <p class="review-count"><strong>774</strong> retained reviews</p>
+          <p>300 submissions, with 100 each from ICLR, ICML, and NeurIPS 2026. The sample covers four disciplines and includes 250 accepted and 50 rejected submissions. Each submission has at least two official reviews with confidence of 4 or higher.</p>
+          <p>GPT-6.2 Sol produced <span id="review-criterion-count">3,909</span> of 4,800 possible reference criterion scores and <span id="review-total-count">49</span> complete reference totals.</p>
           <ol class="steps">
             <li>Identify the paper’s central question.</li>
             <li>Map relevant passages to the 16 rubric criteria. Leave unsupported items missing.</li>
-            <li>Compare direct and review-mapped scores on common papers for each dimension.</li>
+            <li>Score the same question from the title and abstract, then compare papers with both scores.</li>
           </ol>
           <p class="note">Reference scores reflect GPT-6.2 Sol’s interpretation of reviewer text.</p>
         </div>

@@ -1,6 +1,6 @@
 dimension,paired_n,gpt_within_1_pct,gpt_mae
-Novelty,54,51.85,1.491
-Feasibility,33,90.91,0.661
-Value,38,92.11,0.426
-Risk,53,79.25,0.675
-Total,13,92.31,0.431
+Novelty,162,72.84,0.843
+Feasibility,145,84.14,0.597
+Value,120,81.67,0.632
+Risk,187,81.82,0.632
+Total,49,91.84,0.484

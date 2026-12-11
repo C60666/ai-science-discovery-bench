@@ -39,7 +39,7 @@ The total uses 10 − research risk for the final component. The [100-paper inde
 
 ## Peer-review alignment
 
-On a separate set of 100 OpenReview papers, GPT-6.2 Sol mapped 258 reviewer comments to reference rubric scores. We compared these with direct scores from the same model. Agreement within one point was **51.9% for novelty** (54 papers) and **92.1% for scientific value** (38 papers). The reference scores reflect the model’s interpretation of reviewer comments.
+On a separate sample of 300 OpenReview submissions, with 100 each from ICLR, ICML, and NeurIPS 2026, GPT-6.2 Sol mapped 774 official reviews with confidence of at least 4 to the rubric. The mapping yielded 3,909 of 4,800 possible criterion scores and 49 complete reference totals. Direct scores from the same model were within one point of the review-derived scores for **72.8% of novelty pairs** (162 papers), **81.7% of scientific-value pairs** (120 papers), and **91.8% of overall-score pairs** (49 papers). The reference scores reflect the model’s interpretation of reviewer comments.
 
 [Peer-review alignment data](docs/site-assets/review-alignment.csv)
 
