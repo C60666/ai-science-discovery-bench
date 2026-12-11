@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="site-assets/style.css?v=13">
   <script defer src="site-assets/data.js?v=10"></script>
   <script defer src="site-assets/app.js?v=10"></script>
-  <script defer src="site-assets/charts.js?v=9"></script>
+  <script defer src="site-assets/charts.js?v=10"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -107,18 +107,11 @@
       <div id="framework-matrix" class="table-scroll" tabindex="0" role="region" aria-label="Scores across all frameworks and models"></div>
       <figcaption>Each row holds the framework fixed. Bold marks the best generator in that row. Darker cells indicate better performance for the selected score.</figcaption>
     </figure>
-    <div class="split comparison result-secondary">
-      <figure class="figure">
-        <h3>Mean score by discipline</h3>
-        <div id="discipline-table" class="table-scroll" tabindex="0" role="region" aria-label="Mean scores by discipline"></div>
-        <figcaption>Each discipline contributes 25 source papers.</figcaption>
-      </figure>
-      <figure class="figure">
-        <h3>Gemini’s paired score differences</h3>
-        <div id="gemini-gap-table" class="table-scroll" tabindex="0" role="region" aria-label="Gemini score differences and confidence intervals"></div>
-        <figcaption>Scores are Gemini minus the listed model. The 95% intervals resample source papers within each discipline.</figcaption>
-      </figure>
-    </div>
+    <figure class="figure comparison">
+      <h3>Mean score by discipline</h3>
+      <div id="discipline-table" class="table-scroll" tabindex="0" role="region" aria-label="Mean scores by discipline"></div>
+      <figcaption>Each discipline contributes 25 source papers.</figcaption>
+    </figure>
   </section>
 
   <section class="shell section" id="benchmark" aria-labelledby="benchmark-title">

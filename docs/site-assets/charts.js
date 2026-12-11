@@ -284,10 +284,6 @@ function handleScatterPointer(event) {
   if (nearby && nearby.name !== scatterFocus) selectScatter(nearby);
 }
 
-const signed = value => (value > 0 ? "+" : "") + score(value);
-makeTable("gemini-gap-table", ["Comparison model", "Mean difference", "95% interval"],
-  Object.entries(benchmark.geminiGaps).map(([key, [mean, low, high]]) =>
-    [modelNames[key], signed(mean), `[${signed(low)}, ${signed(high)}]`]), 0);
 byId("comparison-metric").addEventListener("change", renderMatrix);
 byId("efficiency-plot").addEventListener("pointermove", handleScatterPointer);
 byId("efficiency-plot").addEventListener("click", handleScatterPointer);
