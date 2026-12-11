@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SciDiscoveryBench evaluates how 20 AI research frameworks and five foundation models generate scientific questions across four disciplines, and compares automated ratings with peer-review evidence.">
+  <meta name="description" content="SciDiscoveryBench evaluates how 20 AI research harnesses and five foundation models generate scientific questions across four disciplines, and compares automated ratings with peer-review evidence.">
   <title>SciDiscoveryBench</title>
   <link rel="stylesheet" href="site-assets/style.css?v=13">
   <script defer src="site-assets/data.js?v=10"></script>
   <script defer src="site-assets/app.js?v=10"></script>
-  <script defer src="site-assets/charts.js?v=10"></script>
+  <script defer src="site-assets/charts.js?v=11"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,16 +24,16 @@
       <div>
         <p class="kicker">Benchmark for AI scientific discovery</p>
         <h1 id="title">SciDiscovery<wbr>Bench</h1>
-        <p class="lede">A matched evaluation of how 20 AI research frameworks turn papers from four disciplines into testable scientific questions.</p>
+        <p class="lede">A matched evaluation of how 20 AI research harnesses turn papers from four disciplines into testable scientific questions.</p>
       </div>
       <aside class="hero-results" aria-labelledby="overview-label">
         <h2 id="overview-label">TL;DR</h2>
-        <p><strong>Can AI discover scientific questions worth investigating?</strong> SciDiscoveryBench evaluates 20 AI research frameworks and five foundation models across four scientific disciplines using a 16-criterion rubric. We assess automated evaluation by comparing model scores with reference ratings derived from real peer-review comments.</p>
+        <p><strong>Can AI discover scientific questions worth investigating?</strong> SciDiscoveryBench evaluates 20 AI research harnesses and five foundation models across four scientific disciplines using a 16-criterion rubric. We assess automated evaluation by comparing model scores with reference ratings derived from real peer-review comments.</p>
       </aside>
     </div>
     <dl class="shell facts">
       <div><dt>Source papers</dt><dd>100 <span>papers</span></dd></div>
-      <div><dt>Research workflows</dt><dd>20 <span>frameworks</span></dd></div>
+      <div><dt>Research workflows</dt><dd>20 <span>harnesses</span></dd></div>
       <div><dt>Generation models</dt><dd>5 <span>cohorts</span></dd></div>
       <div><dt>Rubric</dt><dd>16 <span>criteria</span></dd></div>
     </dl>
@@ -43,8 +43,8 @@
     <header class="section-head"><h2 id="abstract-title">Abstract</h2></header>
     <div class="abstract-copy">
       <p>Can AI discover scientific questions worth investigating? Despite recent advances in AI-driven scientific discovery, systematically evaluating the quality of AI-generated research questions remains challenging, particularly across disciplines with different scientific objectives and validation methodologies.</p>
-      <p>We introduce <strong>SciDiscoveryBench</strong>, a cross-disciplinary benchmark for evaluating the ability of AI research systems to formulate meaningful and testable scientific questions. SciDiscoveryBench comprises 100 scientific papers evenly distributed across computer science, mathematics, physics, and chemistry, and evaluates 20 research frameworks and five generation models. Each system is tasked with identifying a research question that extends existing work and developing a corresponding validation plan. To enable systematic comparison, we establish a unified evaluation rubric consisting of 16 criteria across four dimensions: novelty, feasibility, scientific value, and research risk. We further assess the alignment of automated evaluation with peer-review evidence using an independent collection of 300 OpenReview submissions and 774 high-confidence reviews.</p>
-      <p>Our experiments reveal distinct trade-offs among research systems. No single generation model leads across all evaluation dimensions, while different frameworks operating with the same generation model can achieve comparable overall scores at substantially different generation costs. In the peer-review alignment analysis, automated and review-derived total scores differ by no more than one point on a ten-point scale for 91.8% of papers with complete paired scores, with stronger agreement in feasibility and scientific value than in novelty.</p>
+      <p>We introduce <strong>SciDiscoveryBench</strong>, a cross-disciplinary benchmark for evaluating the ability of AI research systems to formulate meaningful and testable scientific questions. SciDiscoveryBench comprises 100 scientific papers evenly distributed across computer science, mathematics, physics, and chemistry, and evaluates 20 research harnesses and five generation models. Each system is tasked with identifying a research question that extends existing work and developing a corresponding validation plan. To enable systematic comparison, we establish a unified evaluation rubric consisting of 16 criteria across four dimensions: novelty, feasibility, scientific value, and research risk. We further assess the alignment of automated evaluation with peer-review evidence using an independent collection of 300 OpenReview submissions and 774 high-confidence reviews.</p>
+      <p>Our experiments reveal distinct trade-offs among research systems. No single generation model leads across all evaluation dimensions, while different harnesses operating with the same generation model can achieve comparable overall scores at substantially different generation costs. In the peer-review alignment analysis, automated and review-derived total scores differ by no more than one point on a ten-point scale for 91.8% of papers with complete paired scores, with stronger agreement in feasibility and scientific value than in novelty.</p>
       <p>These findings highlight the limitations of evaluating scientific discovery systems through a single aggregate score. SciDiscoveryBench provides a unified, multidimensional evaluation framework for characterizing the scientific question discovery capabilities, cost-effectiveness, and evaluation reliability of AI research systems.</p>
     </div>
   </section>
@@ -63,7 +63,7 @@
         </li>
         <li>
           <h4>Higher generation costs do not necessarily yield better research questions.</h4>
-          <p>Under the same generation model, research frameworks achieve comparable overall scores despite substantially different generation costs, highlighting differences in cost-effectiveness.</p>
+          <p>Under the same generation model, research harnesses achieve comparable overall scores despite substantially different generation costs, highlighting differences in cost-effectiveness.</p>
         </li>
         <li>
           <h4>Automated evaluation shows alignment with peer-review evidence.</h4>
@@ -84,7 +84,7 @@
       <figure class="figure radar">
         <div class="chart-heading">
           <h3>Score profiles across 16 criteria</h3>
-          <label for="radar-framework">Framework <select id="radar-framework"><option value="">All frameworks</option></select></label>
+          <label for="radar-framework">Harness <select id="radar-framework"><option value="">All harnesses</option></select></label>
         </div>
         <div class="radar-layout">
           <canvas id="radar-plot" class="plot radar-plot" role="img" aria-label="Radar chart of the 16 scoring criteria"></canvas>
@@ -101,11 +101,11 @@
     </div>
     <figure class="figure comparison matrix">
       <div class="chart-heading">
-        <h3>Framework × generator scores</h3>
+        <h3>Harness × generator scores</h3>
         <label for="comparison-metric">Score <select id="comparison-metric"><option value="0">Overall</option><option value="1">Novelty</option><option value="2">Feasibility</option><option value="3">Scientific value</option><option value="4">Research risk</option></select></label>
       </div>
-      <div id="framework-matrix" class="table-scroll" tabindex="0" role="region" aria-label="Scores across all frameworks and models"></div>
-      <figcaption>Each row holds the framework fixed. Bold marks the best generator in that row. Darker cells indicate better performance for the selected score.</figcaption>
+      <div id="framework-matrix" class="table-scroll" tabindex="0" role="region" aria-label="Scores across all harnesses and models"></div>
+      <figcaption>Each row holds the harness fixed. Bold marks the best generator in that row. Darker cells indicate better performance for the selected score.</figcaption>
     </figure>
     <figure class="figure comparison">
       <h3>Mean score by discipline</h3>
@@ -117,18 +117,18 @@
   <section class="shell section" id="benchmark" aria-labelledby="benchmark-title">
     <header class="section-head">
       <h2 id="benchmark-title">How the benchmark works</h2>
-      <p>Given a structured summary, each framework proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. The shared schema lets us compare the final proposals across systems.</p>
+      <p>Given a structured summary, each harness proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. The shared schema lets us compare the final proposals across systems.</p>
     </header>
     <figure class="figure workflow">
-      <a href="site-assets/benchmark-workflow-detailed.webp" aria-label="Open the benchmark workflow diagram at full resolution">
-        <img src="site-assets/benchmark-workflow-detailed.webp" alt="The benchmark turns 100 arXiv papers from four disciplines into proposals from 20 frameworks and scores them using 16 criteria grouped under novelty, feasibility, scientific value, and research risk. In a separate validation, direct LLM scores are compared with scores mapped from 774 reviews of 300 OpenReview papers." width="3560" height="2220" loading="lazy">
+      <a href="site-assets/benchmark-workflow-detailed.webp?v=2" aria-label="Open the benchmark workflow diagram at full resolution">
+        <img src="site-assets/benchmark-workflow-detailed.webp?v=2" alt="The benchmark turns 100 arXiv papers from four disciplines into proposals from 20 harnesses and scores them using 16 criteria grouped under novelty, feasibility, scientific value, and research risk. In a separate validation, direct LLM scores are compared with scores mapped from 774 reviews of 300 OpenReview papers." width="3560" height="2220" loading="lazy">
       </a>
       <figcaption>Benchmark workflow, scoring criteria, and peer-review alignment. Select the diagram to view it at full size.</figcaption>
     </figure>
     <div class="split dataset">
       <div>
         <h3>The 100-paper sample</h3>
-        <p>All 20 frameworks and five generator cohorts use the same 100 source papers, with 25 papers in each discipline.</p>
+        <p>All 20 harnesses and five generator cohorts use the same 100 source papers, with 25 papers in each discipline.</p>
         <table class="plain">
           <thead><tr><th scope="col">Discipline</th><th scope="col">Papers</th></tr></thead>
           <tbody>
@@ -185,11 +185,11 @@
     <div class="shell section">
       <header class="section-head">
         <h2 id="efficiency-title">Cost versus score with GPT‑6.2 Sol</h2>
-        <p>Twenty frameworks use the same generation model and the same 100 source papers.</p>
+        <p>Twenty harnesses use the same generation model and the same 100 source papers.</p>
       </header>
       <figure class="figure">
         <div class="controls scatter-controls">
-          <label for="efficiency-framework">Highlight framework <select id="efficiency-framework"></select></label>
+          <label for="efficiency-framework">Highlight harness <select id="efficiency-framework"></select></label>
         </div>
         <canvas id="efficiency-plot" class="plot efficiency-plot" role="img" aria-label="Scatter plot of generation performance versus benchmark score"></canvas>
         <div id="efficiency-selection" class="data-selection" aria-live="polite"></div>

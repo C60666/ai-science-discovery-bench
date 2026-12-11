@@ -18,7 +18,7 @@ function renderMatrix() {
   const lowest = Math.min(...strengths);
   const spread = Math.max(...strengths) - lowest || 1;
   rows.sort((a, b) => direction * (b[1][0] - a[1][0]) || a[0].localeCompare(b[0]));
-  makeTable("framework-matrix", ["Framework", ...modelKeys.map(key => modelNames[key])],
+  makeTable("framework-matrix", ["Harness", ...modelKeys.map(key => modelNames[key])],
     rows.map(([name, values]) => {
       const strongest = Math.max(...values.map(v => direction * v));
       return [name, ...values.map(value => ({
@@ -125,7 +125,7 @@ function renderRadar() {
   for (const value of [2, 4, 6, 8, 10]) ctx.fillText(String(value), cx + 5, cy - radius * value / 10 + 7);
   const readableProfiles = models.map((model, index) =>
     `${modelNames[model]}: ${criteria.map(({code, label}, i) => `${code} ${label} ${score(profiles[index][i])}`).join(", ")}.`);
-  byId("radar-plot").setAttribute("aria-label", `16 criterion profiles for ${frame || "all frameworks"}. ${readableProfiles.join(" ")}`);
+  byId("radar-plot").setAttribute("aria-label", `16 criterion profiles for ${frame || "all harnesses"}. ${readableProfiles.join(" ")}`);
 }
 
 function setupRadar() {
