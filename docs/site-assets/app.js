@@ -67,7 +67,6 @@ const generators = Object.entries(benchmark.models).sort((a, b) => b[1].mean[0] 
 const generatorBest = bestScores(generators.map(([, entry]) => entry.mean));
 makeTable("generator-table", ["Generator", ...scoreNames],
   generators.map(([name, entry]) => [modelNames[name], ...highlighted(entry.mean.slice(0, 5), generatorBest)]), 0);
-byId("matched-count").textContent = benchmark.matchedCells.toLocaleString("en-US");
 makeTable("discipline-table", ["Generator", ...disciplineNames],
   generators.map(([name, entry]) => [modelNames[name], ...entry.byDomain.map(score)]), 0);
 renderReviewChart();
