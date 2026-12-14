@@ -1,16 +1,38 @@
-# SciDiscoveryBench: Benchmark for AI Scientific Discovery Process
+# SciDiscoveryBench
 
-**A cross-disciplinary benchmark for generating new, testable research questions from source papers.**
+**Benchmark for AI Scientific Discovery Process**
 
-[Project page](https://c60666.github.io/ai-science-discovery-bench/) · [Results](#results) · [Method](#method) · [Prompts](prompts/README.md) · [Peer-review alignment](#peer-review-alignment) · [System sources](#system-sources)
+[Project website](https://c60666.github.io/ai-science-discovery-bench/) · [Interactive results](https://c60666.github.io/ai-science-discovery-bench/#results) · [Prompts](prompts/README.md) · [Scoring guide](docs/SCORER.md) · [Source papers](docs/site-assets/benchmark-papers.csv)
 
-## What we did
+## Abstract
 
-We evaluated **20 research harnesses** and **five generation models** on **100 source papers**, with 25 each from computer science, mathematics, physics, and chemistry. Each harness starts from a structured paper summary and submits a question, a hypothesis or conjecture, and a validation plan. The standardized runs use a shared task and final JSON structure. GPT-6.2 Sol scores the proposals without harness labels or generator metadata.
+Can AI discover scientific questions worth investigating? Despite recent advances in AI-driven scientific discovery, systematically evaluating the quality of AI-generated research questions remains challenging, particularly across disciplines with different scientific objectives and validation methodologies.
 
-## Results
+We introduce **SciDiscoveryBench**, a cross-disciplinary benchmark for evaluating the ability of AI research systems to formulate meaningful and testable scientific questions. SciDiscoveryBench comprises 100 scientific papers evenly distributed across computer science, mathematics, physics, and chemistry, and evaluates 20 research harnesses and five generation models. Each system is tasked with identifying a research question that extends existing work and developing a corresponding validation plan. To enable systematic comparison, we establish a unified evaluation rubric consisting of 16 criteria across four dimensions: novelty, feasibility, scientific value, and research risk. We further assess the alignment of automated evaluation with peer-review evidence using an independent collection of 300 OpenReview submissions and 774 high-confidence reviews.
 
-The table summarizes matched paper–harness pairs with valid scores for all five generators. Scores range from 0 to 10. Four generators used the standardized task and schema. Qwen3.6-27B used an earlier generation protocol, and its outputs were scored with the same rubric.
+Our experiments reveal distinct trade-offs among research systems. No single generation model leads across all evaluation dimensions, while different harnesses operating with the same generation model can achieve comparable overall scores at substantially different generation costs. In the peer-review alignment analysis, automated and review-derived total scores differ by no more than one point on a ten-point scale for 91.8% of papers with complete paired scores, with stronger agreement in feasibility and scientific value than in novelty.
+
+These findings highlight the limitations of evaluating scientific discovery systems through a single aggregate score. SciDiscoveryBench provides a unified, multidimensional evaluation framework for characterizing the scientific question discovery capabilities, cost-effectiveness, and evaluation reliability of AI research systems.
+
+## Key findings
+
+1. **Generation models have different strengths.** GPT-6.2 Sol leads in feasibility, while Gemini 4 Neon leads in novelty and scientific value.
+2. **Generation cost and proposal quality vary across harnesses.** With the generation model held fixed, harnesses can receive similar overall scores at substantially different generation costs.
+3. **Direct scores show alignment with peer-review evidence.** For 45 of the 49 submissions with complete paired scores, the direct and review-derived totals were within one point on a 0–10 scale.
+4. **The overall score hides differences across dimensions.** In the original alignment analysis, feasibility and scientific value had higher within-one-point agreement than novelty. In a separate matched analysis, literature retrieval improved novelty agreement.
+
+## How the benchmark works
+
+![SciDiscoveryBench workflow and 16-criterion research question rubric](docs/site-assets/benchmark-workflow-detailed.webp)
+
+1. **Sample source papers.** Use 100 arXiv papers, with 25 each from computer science, mathematics, physics, and chemistry. Provide a shared structured summary for each source paper.
+2. **Generate proposals.** Each research harness produces a new question with a motivation, hypothesis or conjecture, validation plan, distinction from the source work, expected contribution, and assumptions and risks. The standardized runs use a shared JSON structure.
+3. **Score the scientific content.** GPT-6.2 Sol scores the proposal without harness labels, generator labels, or internal ratings. Each of the four dimensions averages four equally weighted criteria on a 0–10 scale. The total is `0.30 N + 0.30 F + 0.30 V + 0.10 (10 − R)`.
+4. **Check agreement with peer reviews.** On a separate OpenReview sample, compare direct scores with reference scores mapped from review passages about the same central question.
+
+## Benchmark results
+
+The table summarizes matched paper–harness pairs with valid scores across all five generation models. Four models used the standardized generation protocol. Qwen3.6-27B used an earlier generation protocol, with its proposals evaluated under the same rubric.
 
 | Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -20,36 +42,37 @@ The table summarizes matched paper–harness pairs with valid scores for all fiv
 | DeepSeek V4.1 Flash | 6.245 | 6.544 | 6.005 | 7.084 | 6.426 |
 | Qwen3.6-27B | 5.635 | 5.844 | 5.360 | 6.535 | 6.851 |
 
-GPT-6.2 Sol leads overall. Gemini has the highest novelty and scientific value scores. Within GPT-6.2 Sol, SciMON scores 7.014 for about $0.27 per 100 proposals. The website includes the 20-harness score matrix, 16-criterion radar chart, and cost–score plot.
-
-[Harness scores and intervals](docs/site-assets/framework-means.csv) · [GPT generation costs](docs/site-assets/gpt-framework-costs.csv)
-
-## Method
-
-The evaluator uses 16 criteria organized into four dimensions. Each dimension averages its four criteria.
-
-| Dimension | Overall weight |
-| --- | ---: |
-| Novelty | 30% |
-| Feasibility | 30% |
-| Scientific value | 30% |
-| Research risk | 10% |
-
-The total is `0.30 N + 0.30 F + 0.30 V + 0.10 (10 − R)` and is computed before rounding the dimension scores. The [100-paper index](docs/site-assets/benchmark-papers.csv) lists the benchmark source set. The [prompt directory](prompts/README.md) documents the shared generation template, the scoring rubric, reviewer-comment mapping, and the retrieval experiment. The [evaluator CLI guide](docs/SCORER.md) covers inputs, endpoint configuration, and score export.
+[Harness scores and intervals](docs/site-assets/framework-means.csv) · [Criterion radar and discipline results](https://c60666.github.io/ai-science-discovery-bench/#results) · [Generation cost comparison](https://c60666.github.io/ai-science-discovery-bench/#efficiency)
 
 ## Peer-review alignment
 
-On a separate sample of 300 OpenReview submissions, with 100 each from ICLR, ICML, and NeurIPS 2026, GPT-6.2 Sol mapped 774 official reviews with confidence of at least 4 to the rubric. The mapping yielded 3,909 of 4,800 possible criterion scores and 49 complete reference totals. Direct scores from the same model were within one point of the review-derived scores for **72.8% of novelty pairs** (162 papers), **81.7% of scientific-value pairs** (120 papers), and **91.8% of overall-score pairs** (49 papers). The reference scores reflect the model’s interpretation of reviewer comments.
+The validation sample includes **300 OpenReview submissions**, 100 each from ICLR, ICML, and NeurIPS 2026. It covers four disciplines and includes 250 accepted and 50 rejected submissions. The analysis uses 774 official reviews with reviewer confidence of at least 4.
 
-[Original direct-scoring agreement](docs/site-assets/review-alignment.csv)
+GPT-6.2 Sol maps relevant review passages to rubric scores and leaves unsupported criteria missing. A separate call scores the same central question from the title and abstract. The original analysis has 3,909 supported criterion-level reference scores and 49 complete reference totals. These references reflect how the model interpreted the reviewer comments.
 
-### Literature retrieval ablation
+### Literature retrieval
 
-Both arms score the same central question, title, and abstract with the same GPT-6.2 Sol template and reviewer-derived reference. The retrieval arm adds Crossref results obtained from one or two model-generated queries. On the 162 paired novelty scores, agreement within ±1 point rose from **73.5% to 81.5%**. The gain was **8.0 percentage points** (95% paired bootstrap interval **3.1 to 13.6**). Overall agreement was **89.8%** in both arms on the 49 complete pairs. The no-retrieval arm here is a rerun under the shared ablation prompt.
+Both arms of the retrieval experiment score the same central question, title, and abstract with the same model and scoring prompt. The retrieval arm adds related work found through model-generated Crossref queries. Novelty agreement within ±1 point rose from **73.5% to 81.5%** across 162 paired submissions, a gain of **8.0 percentage points** (95% paired bootstrap interval **3.1 to 13.6**). Overall agreement was **89.8%** in both arms on 49 complete pairs.
 
-[Retrieval-ablation aggregates](docs/site-assets/retrieval-ablation.csv) · [Prompt and tool protocol](prompts/README.md#literature-retrieval-ablation)
+[Project website alignment chart](https://c60666.github.io/ai-science-discovery-bench/#peer-review) · [Original alignment results](docs/site-assets/review-alignment.csv) · [Retrieval experiment data](docs/site-assets/retrieval-ablation.csv)
 
-## System sources
+## Reproduce the evaluation
+
+| Resource | Contents |
+| --- | --- |
+| [Generation prompt](prompts/research_task.txt) | Shared task, structured summary input, and seven-field proposal schema |
+| [Direct scoring prompt](prompts/review_prompt.txt) | Full 16-criterion rubric, score anchors, and output format |
+| [Reviewer mapping prompt](prompts/reviewer_comment_mapping.txt) | Evidence selection, reference scores, and rules for missing criteria |
+| [Retrieval protocol](prompts/README.md#literature-retrieval-ablation) | Shared ablation prompt, Crossref tool schema, and publication-date filters |
+| [Evaluator CLI guide](docs/SCORER.md) | Submission format, model configuration, and score export |
+
+Run an offline input and prompt check with the synthetic example.
+
+```bash
+python -m asdbench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
+```
+
+## Research harness sources
 
 The two similarly named AI-Researcher systems are distinguished as **HKUDS** and **Stanford**. CycleResearcher's official code is hosted in the **Researcher** repository.
 
