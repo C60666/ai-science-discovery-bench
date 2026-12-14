@@ -1,16 +1,16 @@
-# SciDiscoveryBench
+# SciDiscoveryBench: Benchmark for AI Scientific Discovery Process
 
 **A cross-disciplinary benchmark for generating new, testable research questions from source papers.**
 
-[Project page](https://c60666.github.io/ai-science-discovery-bench/) · [Results](#results) · [Method](#method) · [Peer-review alignment](#peer-review-alignment) · [System sources](#system-sources)
+[Project page](https://c60666.github.io/ai-science-discovery-bench/) · [Results](#results) · [Method](#method) · [Prompts](prompts/README.md) · [Peer-review alignment](#peer-review-alignment) · [System sources](#system-sources)
 
 ## What we did
 
-We evaluated **20 research frameworks** across **five generation model cohorts** on the same **100 source papers**. The set includes 25 papers each from computer science, mathematics, physics, and chemistry. Each framework starts from a structured paper summary and submits one question with a hypothesis and a validation plan. GPT-6.2 Sol scores the final proposals without framework labels or generator metadata.
+We evaluated **20 research harnesses** and **five generation models** on **100 source papers**, with 25 each from computer science, mathematics, physics, and chemistry. Each harness starts from a structured paper summary and submits a question, a hypothesis or conjecture, and a validation plan. The standardized runs use a shared task and final JSON structure. GPT-6.2 Sol scores the proposals without harness labels or generator metadata.
 
 ## Results
 
-The table uses **1,999 paper–framework pairs** with scores available for all five generators. The Qwen cohort consists of archived proposals evaluated with the same rubric. Scores range from 0 to 10.
+The table summarizes matched paper–harness pairs with valid scores for all five generators. Scores range from 0 to 10. Four generators used the standardized task and schema. Qwen3.6-27B used an earlier generation protocol, and its outputs were scored with the same rubric.
 
 | Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -18,11 +18,11 @@ The table uses **1,999 paper–framework pairs** with scores available for all f
 | Gemini 4 Neon | 6.649 | **7.030** | 6.436 | **7.295** | 5.710 |
 | Claude Sonnet 5.5 | 6.267 | 6.748 | 5.791 | 7.223 | 6.565 |
 | DeepSeek V4.1 Flash | 6.245 | 6.544 | 6.005 | 7.084 | 6.426 |
-| Qwen3.6-27B (historical proposals) | 5.635 | 5.844 | 5.360 | 6.535 | 6.851 |
+| Qwen3.6-27B | 5.635 | 5.844 | 5.360 | 6.535 | 6.851 |
 
-GPT-6.2 Sol leads overall. Gemini has the highest novelty and scientific value scores. Within GPT-6.2 Sol, SciMON scores 7.014 for about $0.27 per 100 proposals. The website includes the 20-framework score matrix, 16-criterion radar chart, and cost–score plot.
+GPT-6.2 Sol leads overall. Gemini has the highest novelty and scientific value scores. Within GPT-6.2 Sol, SciMON scores 7.014 for about $0.27 per 100 proposals. The website includes the 20-harness score matrix, 16-criterion radar chart, and cost–score plot.
 
-[Framework scores and intervals](docs/site-assets/framework-means.csv) · [GPT generation costs](docs/site-assets/gpt-framework-costs.csv)
+[Harness scores and intervals](docs/site-assets/framework-means.csv) · [GPT generation costs](docs/site-assets/gpt-framework-costs.csv)
 
 ## Method
 
@@ -35,13 +35,19 @@ The evaluator uses 16 criteria organized into four dimensions. Each dimension av
 | Scientific value | 30% |
 | Research risk | 10% |
 
-The total uses 10 − research risk for the final component. The [100-paper index](docs/site-assets/benchmark-papers.csv) lists the benchmark source set. The [evaluator CLI guide](docs/SCORER.md) documents input formats, endpoint configuration, and exporting scores.
+The total is `0.30 N + 0.30 F + 0.30 V + 0.10 (10 − R)` and is computed before rounding the dimension scores. The [100-paper index](docs/site-assets/benchmark-papers.csv) lists the benchmark source set. The [prompt directory](prompts/README.md) documents the shared generation template, the scoring rubric, reviewer-comment mapping, and the retrieval experiment. The [evaluator CLI guide](docs/SCORER.md) covers inputs, endpoint configuration, and score export.
 
 ## Peer-review alignment
 
 On a separate sample of 300 OpenReview submissions, with 100 each from ICLR, ICML, and NeurIPS 2026, GPT-6.2 Sol mapped 774 official reviews with confidence of at least 4 to the rubric. The mapping yielded 3,909 of 4,800 possible criterion scores and 49 complete reference totals. Direct scores from the same model were within one point of the review-derived scores for **72.8% of novelty pairs** (162 papers), **81.7% of scientific-value pairs** (120 papers), and **91.8% of overall-score pairs** (49 papers). The reference scores reflect the model’s interpretation of reviewer comments.
 
-[Peer-review alignment data](docs/site-assets/review-alignment.csv)
+[Original direct-scoring agreement](docs/site-assets/review-alignment.csv)
+
+### Literature retrieval ablation
+
+Both arms score the same central question, title, and abstract with the same GPT-6.2 Sol template and reviewer-derived reference. The retrieval arm adds Crossref results obtained from one or two model-generated queries. On the 162 paired novelty scores, agreement within ±1 point rose from **73.5% to 81.5%**. The gain was **8.0 percentage points** (95% paired bootstrap interval **3.1 to 13.6**). Overall agreement was **89.8%** in both arms on the 49 complete pairs. The no-retrieval arm here is a rerun under the shared ablation prompt.
+
+[Retrieval-ablation aggregates](docs/site-assets/retrieval-ablation.csv) · [Prompt and tool protocol](prompts/README.md#literature-retrieval-ablation)
 
 ## System sources
 

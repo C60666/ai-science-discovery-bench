@@ -42,7 +42,7 @@ export ASD_MODEL="YOUR_MODEL_NAME"
 
 这些值都要替换成你自己的服务配置。无需鉴权的本地服务可将 `ASD_API_KEY` 留空。`.env.example` 是配置示意，程序不会自动加载 `.env` 文件。不要把真实密钥提交到 Git。
 
-参考排行榜使用的模型名称为 Qwen3.6-27B。这里默认该名称只是为了记录历史设置，不表示本仓库提供模型，也不保证其他服务上同名模型的权重和部署方式相同。若换用其他模型，输出会记录新模型名称，不应直接混入参考排行榜。
+论文主实验使用 GPT-6.2 Sol 评分。运行时请用 `ASD_MODEL` 或 `--model` 明确指定服务提供的模型名称。命令行保留了历史默认值 Qwen3.6-27B。输出会记录配置的模型名称，比较实验结果时请同时核对模型和 Prompt。
 
 ## 3. 准备待评分问题
 
@@ -116,6 +116,8 @@ python -m asdbench.score --help
 - `Novelty`、`Feasibility`、`Value`、`Risk`、`Total`：四维与总分。
 - `review_model`、`prompt_sha256`、`material_sha256`、`signature`、`reviewed_at`：复核信息。
 - `aggregate_corrected`：是否修正了模型自行计算的汇总分。
+
+默认使用 [论文的直接评分 Prompt](../prompts/review_prompt.txt)。每个维度等权平均四项细则，总分按 `0.30 N + 0.30 F + 0.30 V + 0.10 (10 − R)` 计算。代码先用未舍入的维度分计算总分，再将维度分和总分四舍五入到一位小数。缺值会传播到对应维度和总分。升级到本版后，请为新评分使用新的输出文件。各实验使用的模板见 [Prompt 说明](../prompts/README.md)。
 
 正文、密钥、服务地址以及原始服务错误响应不会写入评分输出。`runs/` 已在 `.gitignore` 中排除。
 

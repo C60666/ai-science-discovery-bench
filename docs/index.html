@@ -6,7 +6,7 @@
   <meta name="description" content="SciDiscoveryBench evaluates how 20 AI research harnesses and five foundation models generate scientific questions across four disciplines, and compares automated ratings with peer-review evidence.">
   <title>SciDiscoveryBench</title>
   <link rel="stylesheet" href="site-assets/style.css?v=13">
-  <script defer src="site-assets/data.js?v=10"></script>
+  <script defer src="site-assets/data.js?v=11"></script>
   <script defer src="site-assets/app.js?v=10"></script>
   <script defer src="site-assets/charts.js?v=11"></script>
 </head>
@@ -168,14 +168,15 @@
           <ol class="steps">
             <li>Identify the paper’s central question.</li>
             <li>Map relevant passages to the 16 rubric criteria. Leave unsupported items missing.</li>
-            <li>Score the same question from the title and abstract, then compare papers with both scores.</li>
+            <li>Score the same question from the title and abstract with retrieved literature evidence.</li>
+            <li>Compare that score with the review-derived score where both are available.</li>
           </ol>
           <p class="note">Reference scores reflect GPT-6.2 Sol’s interpretation of reviewer text.</p>
         </div>
         <figure class="figure">
-          <h3>GPT-6.2 Sol agreement within one point</h3>
+          <h3>Agreement within one point with literature retrieval</h3>
           <div id="review-chart" class="review-chart"></div>
-          <figcaption>Percent within ±1 point on the 0–10 scale. Each row shows the number of papers with both a direct and a review-derived score.</figcaption>
+          <figcaption>GPT-6.2 Sol scores with Crossref evidence compared with review-derived reference scores. Each row shows the share within ±1 point on the 0–10 scale and the number of paired papers.</figcaption>
         </figure>
       </div>
     </div>

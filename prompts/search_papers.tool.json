@@ -1,0 +1,24 @@
+{
+  "type": "function",
+  "function": {
+    "name": "search_papers",
+    "description": "Find scientific work on the closest pre-existing question. Choose one concise search query, or a second complementary query when it could disambiguate the underlying problem.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "queries"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

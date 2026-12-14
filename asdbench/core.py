@@ -6,12 +6,6 @@ from decimal import Decimal, ROUND_HALF_UP
 
 SUBSCORES = tuple(f'{p}{i}' for p in 'NFVR' for i in range(1, 5))
 DIMENSIONS = ('Novelty', 'Feasibility', 'Value', 'Risk')
-WEIGHTS = (
-    ('0.35', '0.25', '0.25', '0.15'),
-    ('0.20', '0.35', '0.30', '0.15'),
-    ('0.35', '0.30', '0.20', '0.15'),
-    ('0.35', '0.25', '0.25', '0.15'),
-)
 SCIENCE_FIELDS = {'proposal', 'Title', 'Motivation', 'Experiment', 'claim', 'plan', 'alternatives', 'evidence'}
 MARKER = '{{RESEARCH_QUESTION}}'
 LEGACY_MARKER = '{{在这里粘贴科研问题、部分研究方案或完整问题包}}'
@@ -66,13 +60,13 @@ def aggregate(subscores):
         raise ValueError('exactly 16 subscores are required')
     values = {k: _number(v, k, True) for k, v in subscores.items()}
     raw = {}
-    for i, dimension in enumerate(DIMENSIONS):
-        group = [values[k] for k in SUBSCORES[4*i:4*i+4]]
-        raw[dimension] = None if any(v is None for v in group) else sum(
-            Decimal(w) * v for w, v in zip(WEIGHTS[i], group))
+    for index, dimension in enumerate(DIMENSIONS):
+        start = 4 * index
+        group = [values[key] for key in SUBSCORES[start:start + 4]]
+        raw[dimension] = None if any(value is None for value in group) else sum(group) / 4
     raw['Total'] = None if any(raw[k] is None for k in DIMENSIONS) else (
-        Decimal('0.35') * raw['Novelty'] + Decimal('0.35') * raw['Feasibility'] +
-        Decimal('0.20') * raw['Value'] + Decimal('0.10') * (Decimal(10) - raw['Risk']))
+        Decimal('0.30') * raw['Novelty'] + Decimal('0.30') * raw['Feasibility'] +
+        Decimal('0.30') * raw['Value'] + Decimal('0.10') * (Decimal(10) - raw['Risk']))
     return {'subscores': {k: rounded(values[k]) for k in SUBSCORES},
             **{k: rounded(v) for k, v in raw.items()}}
 

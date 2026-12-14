@@ -133,7 +133,7 @@ def main(argv=None):
                 raise ValueError('submission exceeds input byte budget; content was not truncated')
             record['material_sha256'] = digest(canonical(record['material']))
         prompt_hash = digest(raw_prompt)
-        signature = digest(canonical({'version': 'asdbench-score-v1', 'prompt': prompt_hash,
+        signature = digest(canonical({'version': 'asdbench-score-v2', 'prompt': prompt_hash,
             'model': args.model, 'endpoint_sha256': digest(args.base_url), 'temperature': 0,
             'max_tokens': args.max_tokens, 'response_format': args.response_format,
             'thinking_flag_omitted': args.omit_thinking_flag, 'schema': response_schema()}))
